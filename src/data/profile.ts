@@ -31,6 +31,8 @@ export const profile = {
   bio: "Building AI systems and modern web products. Currently working on Senderwire. Interested in LLMs, scalable systems, and real-world impact.",
   shortBio:
     "Engineer building AI systems and modern web products at SenderWire.",
+  tagline:
+    "Engineer, founder, and product builder — I design AI systems and modern web products that actually ship.",
   location: "Ranchi, India",
   email: "aniket@senderwire.com",
   org: "SenderWire",

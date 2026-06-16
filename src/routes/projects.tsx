@@ -24,6 +24,14 @@ const LANGUAGES: Array<"All" | ProjectLanguage> = [
   "Jupyter Notebook",
   "Shell",
   "Markdown",
+  "Dart",
+  "Kotlin",
+];
+
+const VISIBILITY: Array<"All" | "Public" | "Private"> = [
+  "All",
+  "Public",
+  "Private",
 ];
 
 export function ProjectsPage() {
@@ -33,6 +41,8 @@ export function ProjectsPage() {
   });
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>("All");
+  const [visibility, setVisibility] =
+    useState<(typeof VISIBILITY)[number]>("All");
 
   const filtered = useMemo(() => {
     if (!data) return [];
@@ -42,9 +52,12 @@ export function ProjectsPage() {
         p.name.toLowerCase().includes(query.toLowerCase()) ||
         p.description.toLowerCase().includes(query.toLowerCase());
       const matchesLanguage = language === "All" || p.language === language;
-      return matchesQuery && matchesLanguage;
+      const matchesVisibility =
+        visibility === "All" ||
+        (visibility === "Private" ? !!p.private : !p.private);
+      return matchesQuery && matchesLanguage && matchesVisibility;
     });
-  }, [data, query, language]);
+  }, [data, query, language, visibility]);
 
   const total = data?.length ?? projects.length;
 
@@ -61,7 +74,7 @@ export function ProjectsPage() {
 
       <div className="mt-10 grid grid-cols-12 gap-6 border-y-[1.5px] border-foreground py-4">
         <div className="col-span-12 md:col-span-6">
-          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
             Search
           </p>
           <div className="relative mt-2">
@@ -76,7 +89,7 @@ export function ProjectsPage() {
           </div>
         </div>
         <div className="col-span-12 md:col-span-6">
-          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
             Language
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -87,7 +100,7 @@ export function ProjectsPage() {
                 className={
                   language === l
                     ? "border-[1.5px] border-foreground bg-foreground px-2.5 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-background"
-                    : "border-[1.5px] border-foreground/40 px-2.5 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                    : "border-[1.5px] border-foreground/40 px-2.5 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-ink-soft transition-colors hover:border-foreground hover:text-foreground"
                 }
               >
                 {l}
@@ -95,19 +108,40 @@ export function ProjectsPage() {
             ))}
           </div>
         </div>
+        <div className="col-span-12">
+          <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
+            Visibility
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {VISIBILITY.map((v) => (
+              <button
+                key={v}
+                onClick={() => setVisibility(v)}
+                className={
+                  visibility === v
+                    ? "border-[1.5px] border-foreground bg-foreground px-2.5 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-background"
+                    : "border-[1.5px] border-foreground/40 px-2.5 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-ink-soft transition-colors hover:border-foreground hover:text-foreground"
+                }
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-between">
-        <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+      <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
           {filtered.length} / {total} results
         </p>
-        {(query || language !== "All") && (
+        {(query || language !== "All" || visibility !== "All") && (
           <button
             onClick={() => {
               setQuery("");
               setLanguage("All");
+              setVisibility("All");
             }}
-            className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft underline underline-offset-4 hover:text-foreground"
           >
             Clear filters
           </button>
@@ -116,9 +150,9 @@ export function ProjectsPage() {
 
       <div className="mt-6">
         {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading…</p>
+          <p className="text-sm text-ink-soft">Loading…</p>
         ) : filtered.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-ink-soft">
             No projects match those filters.
           </p>
         ) : (

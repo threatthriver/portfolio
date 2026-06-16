@@ -11,7 +11,7 @@ export function Marquee({ items, speed = 40, className }: MarqueeProps) {
 
   return (
     <div
-      className={`relative overflow-hidden border-y-[1.5px] border-foreground bg-foreground text-background ${className ?? ""}`}
+      className={`relative overflow-hidden border-y-[1.5px] border-foreground bg-ink-deep text-bone ${className ?? ""}`}
     >
       <motion.div
         className="flex w-max items-center gap-8 py-3"

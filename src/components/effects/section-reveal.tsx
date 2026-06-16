@@ -42,20 +42,20 @@ export function SectionReveal({
 
         <div className="flex items-center justify-between">
           <motion.span
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground"
+            initial={{ opacity: 0, x: -6 }}
+            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -6 }}
+            transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
+            className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.25em] text-ink-soft"
           >
             § {String(inView ? numericIndex : 0).padStart(2, "0")} / {label}
           </motion.span>
         </div>
 
         <motion.h2
-          initial={{ opacity: 0, y: 14 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-          transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
-          className="mt-3 font-display text-3xl font-black tracking-tight md:text-5xl"
+          initial={{ opacity: 0, y: 18 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-3 font-display text-2xl font-black tracking-tight sm:text-3xl md:text-5xl"
         >
           {title}
         </motion.h2>
@@ -63,8 +63,8 @@ export function SectionReveal({
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-            className="mt-3 max-w-2xl text-base text-muted-foreground"
+            transition={{ duration: 0.5, delay: 0.45, ease: "easeOut" }}
+            className="mt-3 max-w-2xl text-base text-ink-soft"
           >
             {description}
           </motion.p>

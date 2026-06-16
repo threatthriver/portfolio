@@ -57,7 +57,7 @@ function ContactPage() {
         description="Drop a note about what you're working on — collabs, OSS, or just to say hi."
       />
 
-      <div className="mt-12 grid grid-cols-12 gap-6">
+      <div className="mt-10 grid grid-cols-12 gap-5 sm:mt-12 sm:gap-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -92,11 +92,16 @@ function ContactPage() {
                 placeholder="What are you building?"
               />
             </Field>
-            <div className="flex items-center justify-between border-t-[1.5px] border-foreground pt-6">
-              <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            <div className="flex flex-col items-stretch gap-4 border-t-[1.5px] border-foreground pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
                 Submits via your mail client
               </p>
-              <Button type="submit" disabled={isSubmitting} size="lg">
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                size="lg"
+                className="ink-btn"
+              >
                 {isSubmitting ? "Sending…" : "Send message →"}
               </Button>
             </div>
@@ -114,7 +119,7 @@ function ContactPage() {
               <h3 className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.25em]">
                 Direct
               </h3>
-              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
                 § 06.A
               </span>
             </div>
@@ -154,7 +159,7 @@ function ContactPage() {
               <h3 className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.25em]">
                 Elsewhere
               </h3>
-              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
                 § 06.B
               </span>
             </div>
@@ -185,7 +190,7 @@ function Field({
         <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em]">
           {label}
         </span>
-        <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+        <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
           / {index}
         </span>
       </div>

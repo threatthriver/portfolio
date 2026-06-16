@@ -27,19 +27,19 @@ export function SectionHeading({
     >
       <div
         className={cn(
-          "font-mono-tag text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground",
+          "font-mono-tag text-[10px] font-medium uppercase tracking-[0.2em] text-ink-soft",
           align === "center" && "justify-center"
         )}
       >
         § {index} / {label}
       </div>
-      <h2 className="mt-3 font-display text-3xl font-black tracking-tight md:text-5xl">
+      <h2 className="mt-3 font-display text-2xl font-black tracking-tight sm:text-3xl md:text-5xl">
         {title}
       </h2>
       {description && (
         <p
           className={cn(
-            "mt-3 max-w-2xl text-base text-muted-foreground",
+            "mt-3 max-w-2xl text-base text-ink-soft",
             align === "center" && "mx-auto"
           )}
         >

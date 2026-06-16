@@ -34,7 +34,7 @@ export function SocialLinks({ size = "sm", links = [], className }: SocialLinksP
                     {s.label}
                   </span>
                 </span>
-                <span className="font-mono-tag text-xs text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground">
+                <span className="font-mono-tag text-xs text-ink-soft transition-transform group-hover:translate-x-1 group-hover:text-foreground">
                   ↗
                 </span>
               </a>
@@ -56,7 +56,7 @@ export function SocialLinks({ size = "sm", links = [], className }: SocialLinksP
                 href={s.href}
                 target={s.icon === "mail" ? undefined : "_blank"}
                 rel={s.icon === "mail" ? undefined : "noreferrer"}
-                className="inline-flex items-center gap-3 border-[1.5px] border-foreground bg-background px-4 py-2.5 font-mono-tag text-xs uppercase tracking-widest transition-all hover:hard-shadow-sm"
+                className="inline-flex items-center gap-3 border-[1.5px] border-foreground bg-background px-4 py-2.5 font-mono-tag text-xs uppercase tracking-widest transition-all duration-200 hover:hard-shadow-sm"
               >
                 <Icon className="h-4 w-4" />
                 <span>{s.label}</span>

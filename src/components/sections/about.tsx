@@ -26,7 +26,7 @@ export function About() {
           <p className="font-display text-xl leading-snug md:text-2xl">
             {profile.bio}
           </p>
-          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-6 text-base leading-relaxed text-ink-soft">
             I love working at the intersection of generative AI and product.
             Most of my time lately goes into SenderWire, my AI social media
             startup, and into the open-source ML tooling I tinker with on the
@@ -34,7 +34,7 @@ export function About() {
           </p>
 
           <div className="mt-8 border-t-[1.5px] border-foreground pt-6">
-            <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
               Ask me about
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -79,7 +79,7 @@ export function About() {
                     <p className="font-display text-base font-bold group-hover:underline">
                       {a.label}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-ink-soft">
                       {a.description}
                     </p>
                   </a>
@@ -136,7 +136,7 @@ function Stat({
       <p className="mt-2 font-display text-2xl font-bold tabular-nums">
         <CountUp to={value} />
       </p>
-      <p className="font-mono-tag text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="font-mono-tag text-[9px] uppercase tracking-[0.2em] text-ink-soft">
         {label}
       </p>
     </div>

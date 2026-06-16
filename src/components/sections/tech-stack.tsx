@@ -11,7 +11,7 @@ const GROUPS: Array<{ label: string; items: readonly string[] }> = [
 
 export function TechStack() {
   return (
-    <section className="py-16">
+    <section className="py-12 sm:py-16">
       <SectionReveal
         index="04"
         label="Stack"
@@ -19,7 +19,7 @@ export function TechStack() {
         description="The languages, frameworks, and infrastructure I use day-to-day."
       />
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2">
         {GROUPS.map((group, gi) => (
           <motion.div
             key={group.label}
@@ -33,7 +33,7 @@ export function TechStack() {
               <h3 className="font-display text-lg font-bold tracking-tight">
                 {group.label}
               </h3>
-              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
                 {String(gi + 1).padStart(2, "0")} / {String(GROUPS.length).padStart(2, "0")}
               </span>
             </div>
@@ -46,7 +46,7 @@ export function TechStack() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.25, delay: i * 0.02 }}
                 >
-                  <span className="chip inline-block border-[1.5px] border-foreground/40 px-2 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-foreground hover:border-foreground hover:bg-foreground hover:text-background">
+                  <span className="chip inline-block border-[1.5px] border-foreground/40 px-2 py-1 font-mono-tag text-[10px] uppercase tracking-widest text-foreground">
                     {item}
                   </span>
                 </motion.li>

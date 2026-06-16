@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, createRootRoute, Link, useLocation } from "@tanstack/react-router";
 import { Toaster } from "sonner";
 import { Footer } from "@/components/footer";
+import { MobileNav } from "@/components/mobile-nav";
 import { Cursor } from "@/components/effects/cursor";
 import { Grain } from "@/components/effects/grain";
 import { ScrollProgress } from "@/components/effects/scroll-progress";
@@ -25,7 +26,7 @@ function NavLink({
     <Link
       to={to}
       activeOptions={exact ? { exact: true } : undefined}
-      className="nav-link font-mono-tag text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground"
+      className="nav-link font-mono-tag text-[11px] uppercase tracking-[0.2em] text-ink-soft transition-colors hover:text-foreground"
       activeProps={{
         className:
           "nav-link is-active font-mono-tag text-[11px] uppercase tracking-[0.2em] text-foreground",
@@ -51,26 +52,27 @@ function RootLayout() {
       <PageTransition />
 
       <header className="sticky top-0 z-40 border-b-[1.5px] border-foreground bg-background/95 backdrop-blur-sm">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6 sm:py-4">
           <Link to="/" className="inline-flex items-baseline gap-2">
-            <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
               §
             </span>
             <span className="font-mono-tag text-sm font-semibold uppercase tracking-[0.15em]">
               {profile.handle}
             </span>
           </Link>
-          <div className="flex items-center gap-8">
+          <div className="hidden items-center gap-8 md:flex">
             <NavLink to="/" exact>
               Home
             </NavLink>
             <NavLink to="/projects">Work</NavLink>
             <NavLink to="/contact">Contact</NavLink>
           </div>
+          <MobileNav />
         </nav>
       </header>
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-6">
+      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-5 sm:px-6">
         <Outlet />
       </main>
 

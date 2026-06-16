@@ -35,7 +35,7 @@ export function ProjectCard({
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-baseline gap-3">
                 {index && (
-                  <span className="relative inline-block h-4 w-7 font-mono-tag text-[10px] uppercase tracking-widest text-muted-foreground">
+                  <span className="relative inline-block h-4 w-7 font-mono-tag text-[10px] uppercase tracking-widest text-ink-soft">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.span
                         key="num"
@@ -58,25 +58,30 @@ export function ProjectCard({
                   {project.name}
                 </h3>
               </div>
-              <span className="font-mono-tag text-[10px] uppercase tracking-widest text-muted-foreground transition-colors group-hover:text-foreground">
+              <span className="font-mono-tag text-[10px] uppercase tracking-widest text-ink-soft transition-colors group-hover:text-foreground">
                 Open ↗
               </span>
             </div>
-            <p className="text-sm text-muted-foreground">{project.description}</p>
+            <p className="text-sm text-ink-soft">{project.description}</p>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between gap-3 border-t-[1.5px] border-foreground/20 pt-4">
-              <div className="flex items-center gap-2 font-mono-tag text-[10px] uppercase tracking-widest text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 font-mono-tag text-[10px] uppercase tracking-widest text-ink-soft">
                 <span>{project.language}</span>
                 <span>·</span>
                 <span>{project.year}</span>
+                {project.private && (
+                  <span className="border-[1.5px] border-foreground/40 px-1.5 py-0.5 text-foreground/70">
+                    Private
+                  </span>
+                )}
               </div>
               {project.stars > 0 ? (
                 <Badge variant="muted" className="gap-1">
                   <Star className="h-3 w-3" /> {project.stars}
                 </Badge>
               ) : (
-                <span className="font-mono-tag text-[10px] uppercase tracking-widest text-muted-foreground">
+                <span className="font-mono-tag text-[10px] uppercase tracking-widest text-ink-soft">
                   New
                 </span>
               )}
@@ -92,3 +97,4 @@ export function ProjectCard({
     </motion.div>
   );
 }
+

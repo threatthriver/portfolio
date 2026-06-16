@@ -6,6 +6,19 @@ export default {
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        bone: "hsl(var(--bone))",
+        paper: "hsl(var(--paper))",
+        sand: "hsl(var(--sand))",
+        taupe: "hsl(var(--taupe))",
+        clay: "hsl(var(--clay))",
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          soft: "hsl(var(--accent-soft))",
+          tint: "hsl(var(--accent-tint))",
+        },
+        "ink-soft": "hsl(var(--ink-soft))",
+        "ink-faint": "hsl(var(--ink-faint))",
+        "ink-deep": "hsl(var(--ink-deep))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
