@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 22% 93%;
+    --foreground: 240 6% 7%;
+    --primary: 240 6% 7%;
+    --primary-foreground: 36 22% 93%;
+    --secondary: 36 14% 88%;
+    --secondary-foreground: 240 6% 7%;
+    --muted: 36 14% 88%;
+    --muted-foreground: 240 4% 32%;
+    --border: 240 6% 7%;
+    --ring: 240 6% 7%;
+    --radius: 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", "Newsreader", ui-serif, Georgia, Cambria,
+      "Times New Roman", Times, serif;
+    font-feature-settings: "ss01";
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-tag {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+      Monaco, Consolas, monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .hard-shadow {
+    box-shadow: 6px 6px 0 0 hsl(var(--foreground));
+  }
+
+  .hard-shadow-sm {
+    box-shadow: 3px 3px 0 0 hsl(var(--foreground));
+  }
+
+  .hard-shadow-lg {
+    box-shadow: 10px 10px 0 0 hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1.5px;
+    width: 100%;
+    background: hsl(var(--foreground));
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.3s cubic-bezier(0.83, 0, 0.17, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .social-tile {
+    transition: transform 0.35s cubic-bezier(0.83, 0, 0.17, 1),
+      background-color 0.2s, color 0.2s;
+  }
+  .social-tile:hover {
+    transform: rotate(45deg);
+  }
+
+  .chip {
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s,
+      transform 0.2s;
+  }
+  .chip:hover {
+    transform: translate(-2px, -2px);
+  }
+}
