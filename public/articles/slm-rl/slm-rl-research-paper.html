@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reinforcement Learning for Small Language Models — A Modular Framework for Verifiable Reasoning</title>
+<meta name="author" content="Aniket Kumar" />
+<meta name="description" content="A modular reinforcement-learning framework engineered for small language models, unifying GRPO, PPO, DPO, step-level counterfactual credit assignment, and adversarial self-play for verifiable reasoning on consumer hardware." />
+<style>
+  :root {
+    --ink: #14140f;
+    --soft: #3a3a32;
+    --faint: #6b6b60;
+    --rule: #d8d5cc;
+    --accent: #7a3b1d;
+    --paper: #fbfaf6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #edece6;
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    line-height: 1.62;
+    font-size: 17px;
+  }
+  .sheet {
+    max-width: 46rem;
+    margin: 2.5rem auto;
+    background: var(--paper);
+    padding: 4rem clamp(1.5rem, 6vw, 4.5rem);
+    box-shadow: 0 20px 60px rgba(20, 20, 15, 0.14);
+    border-radius: 6px;
+  }
+  header.paper-head {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.6rem;
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.66rem;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
+  .byline { font-size: 0.95rem; color: var(--soft); margin: 0; }
+  .byline .aff { color: var(--faint); font-style: italic; }
+  .meta {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 1rem;
+  }
+  h2 {
+    font-size: 1.28rem;
+    letter-spacing: -0.01em;
+    margin: 2.4rem 0 0.4rem;
+    padding-top: 0.6rem;
+  }
+  h2 .num { color: var(--accent); font-family: ui-monospace, monospace; font-size: 0.9rem; margin-right: 0.5rem; }
+  h3 { font-size: 1.04rem; margin: 1.5rem 0 0.3rem; }
+  p { margin: 0.7rem 0; text-align: justify; hyphens: auto; }
+  .abstract {
+    background: #f2efe6;
+    border-left: 3px solid var(--accent);
+    padding: 1.1rem 1.4rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.96rem;
+  }
+  .abstract p { text-align: left; }
+  .abstract strong { display: block; font-family: ui-monospace, monospace; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 0.4rem; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    background: #efece3;
+    padding: 0.08em 0.34em;
+    border-radius: 3px;
+  }
+  .eq {
+    display: block;
+    text-align: center;
+    font-style: italic;
+    margin: 1rem 0;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.86rem;
+  }
+  th, td {
+    border: 1px solid var(--rule);
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: ui-monospace, monospace;
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  caption { caption-side: bottom; font-size: 0.78rem; color: var(--faint); padding-top: 0.5rem; text-align: left; }
+  ul, ol { padding-left: 1.3rem; }
+  li { margin: 0.35rem 0; }
+  .refs { font-size: 0.82rem; color: var(--soft); }
+  .refs li { margin: 0.5rem 0; }
+  footer.paper-foot {
+    margin-top: 2.6rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  a { color: var(--accent); }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .sheet { box-shadow: none; margin: 0; max-width: none; padding: 0; border-radius: 0; }
+    h2 { page-break-after: avoid; }
+    table, figure, .abstract { page-break-inside: avoid; }
+    a { color: var(--ink); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="paper-head">
+    <p class="eyebrow">Technical Report · Reinforcement Learning · 2026</p>
+    <h1>Reinforcement Learning for Small Language Models: A Modular Framework for Verifiable Reasoning on Consumer Hardware</h1>
+    <p class="byline">Aniket Kumar &nbsp;·&nbsp; <span class="aff">Independent research</span></p>
+    <p class="meta">Project: slm-rl &nbsp;|&nbsp; September 9, 2026 &nbsp;|&nbsp; github.com/threatthriver/slm-rl</p>
+  </header>
+
+  <section class="abstract">
+    <p><strong>Abstract</strong></p>
+    <p>
+      Reinforcement learning has become the dominant tool for improving the reasoning ability of large language models, yet most published RL infrastructure assumes access to multi-GPU clusters and models with billions of parameters. This report describes <em>slm-rl</em>, a modular RL framework engineered specifically for <em>small language models</em> (SLMs) in the 135M–500M parameter range, such as SmolLM2-135M, Qwen2.5-0.5B, and GPT-2. The framework targets stable, memory-efficient training on consumer hardware, including Apple Silicon with 8&nbsp;GB of unified memory. It unifies five algorithmic paradigms behind a single command-line interface: Group Relative Policy Optimization (GRPO), Proximal Policy Optimization (PPO), Direct Preference Optimization (DPO) from online rollouts, Counterfactual Step-Level Advantage Optimization (CSAO), and a Prover–Skeptic self-play environment. Two engineering ideas make this practical at small scale: a zero-overhead LoRA reference pass that removes the need for a second model copy, and a clamped low-variance KL estimator that eliminates explosive gradients under distribution shift. Correctness is enforced by a test suite of mathematical invariants, adversarial stress tests, and property-based fuzzing. We argue that verifiable-reward RL for reasoning is not exclusively a large-scale problem, and that carefully designed small-model frameworks are a productive setting for studying credit assignment, exploration, and self-supervision.
+    </p>
+  </section>
+
+  <h2><span class="num">1</span>Introduction</h2>
+  <p>
+    Modern reasoning models are typically improved through reinforcement learning against verifiable rewards: the model produces a chain of reasoning, an automatic checker scores the final answer, and a policy-gradient method shifts probability mass toward trajectories that solve the task. This recipe is powerful, but the surrounding engineering is usually written for large models and large machines. Small language models are underserved, even though they are the models most people can actually train, inspect, and iterate on.
+  </p>
+  <p>
+    Small models introduce their own difficulties. They have a narrow competence margin, so a single arithmetic slip late in an otherwise valid deduction can dominate a scalar reward and destroy useful reasoning habits. They are sensitive to the exploration–exploitation balance, since too much entropy produces incoherent chains and too little produces premature, confidently wrong answers. And they must fit, together with their optimizer state and any reference policy, inside a few gigabytes of memory. <em>slm-rl</em> is built around these constraints rather than in spite of them.
+  </p>
+  <p>
+    This report documents the framework's design goals, the five algorithms it implements, the two core systems techniques that keep it stable and cheap, and the verification strategy that guards its numerical claims. The scope is deliberately methodological: the contribution is a reusable, tested framework and a set of design decisions for small-model reasoning RL, not a leaderboard result.
+  </p>
+
+  <h2><span class="num">2</span>Design Goals</h2>
+  <p>
+    The framework is organized around four goals. <strong>First, memory frugality:</strong> a full training run should fit on a laptop-class accelerator, which rules out keeping two full model copies resident. <strong>Second, numerical stability:</strong> reward variance is high at small scale, so the objective and its gradient must be robust to zero-variance groups, ragged batches, and large policy shifts. <strong>Third, modularity:</strong> algorithms, reward functions, and environments are independent components composed through configuration, so a new reward or environment does not require touching the trainer. <strong>Fourth, verifiability:</strong> every mathematical property the framework depends on is asserted by an automated test, so a refactor cannot silently break an invariant.
+  </p>
+
+  <h2><span class="num">3</span>Algorithmic Paradigms</h2>
+  <p>
+    The framework exposes five training paradigms through one CLI. Each is suited to a different reward structure, and all share the same policy, buffer, and reward abstractions.
+  </p>
+
+  <h3>3.1 Group Relative Policy Optimization (GRPO)</h3>
+  <p>
+    GRPO is the default critic-free method. For each prompt it samples a group of completions, scores them with a verifiable reward, and standardizes the rewards within the group to form advantages. Because the baseline is the group mean, no separate value network is needed, which keeps the memory footprint to a single model. The framework provides three advantage variants — standard z-score standardization, a tournament formulation, and a leave-one-out (LOO) baseline — so the baseline can be chosen to suit the reward distribution. The LOO variant is unbiased by construction, and this property is checked directly in the test suite.
+  </p>
+
+  <h3>3.2 Counterfactual Step-Level Advantage Optimization (CSAO)</h3>
+  <p>
+    CSAO addresses the central failure mode of scalar RL on multi-step reasoning. When a small model gets the first two steps of a deduction right but slips on the third, a trajectory-level penalty punishes the correct steps as harshly as the mistake. CSAO instead isolates the <em>pivot step</em> where intermediate deduction first fails. Steps before the pivot receive discounted positive credit, while the pivot step alone receives the full negative penalty:
+  </p>
+  <span class="eq">A(step&nbsp;k) = +γ<sup>k</sup> · R<sub>step</sub> for k &lt; pivot,&nbsp;&nbsp; A(pivot) = −R<sub>penalty</sub></span>
+  <p>
+    This preserves valid reasoning habits while still correcting the specific error, and it turns a coarse trajectory signal into a surgical, step-local one. A dedicated step-credit assigner performs the pivot detection, and its decomposition logic is covered by unit tests over synthetic multi-step problems.
+  </p>
+
+  <h3>3.3 Direct Preference Optimization from Online Rollouts</h3>
+  <p>
+    DPO optimizes a closed-form preference objective directly from policy rollouts, without an external reward model or critic. The framework samples a group of completions, ranks them by verifiable reward, forms preferred/dispreferred pairs, and optimizes the implicit Bradley–Terry margin:
+  </p>
+  <span class="eq">L<sub>DPO</sub> = − E [ log σ ( β log (π<sub>θ</sub>(y<sub>w</sub>|x) / π<sub>ref</sub>(y<sub>w</sub>|x)) − β log (π<sub>θ</sub>(y<sub>l</sub>|x) / π<sub>ref</sub>(y<sub>l</sub>|x)) ) ]</span>
+  <p>
+    Running DPO online, from the model's own ranked rollouts, keeps the preference data on-distribution and avoids the cost of curating a static preference set. The reference terms use the same LoRA reference pass described in Section&nbsp;4.
+  </p>
+
+  <h3>3.4 Proximal Policy Optimization (PPO)</h3>
+  <p>
+    PPO is included as an actor–critic baseline for reward surfaces that are continuous rather than sparse and verifiable. It uses generalized advantage estimation (GAE) and a separate value network. This is the only paradigm with a moderate, dual-model memory footprint; it is provided for completeness and comparison rather than as the recommended default at small scale.
+  </p>
+
+  <h3>3.5 Prover–Skeptic Self-Play</h3>
+  <p>
+    The self-play environment removes external supervision entirely. A Prover defends a reasoning chain while an adversarial Skeptic searches it for arithmetic fallacies. Payoff is arbitrated by a verifier: Provers are rewarded for defending genuinely valid reasoning against false accusations, and Skeptics are rewarded for catching real errors. Because the two roles are played by the same model with swapped objectives, the setup stays memory-frugal, and it produces a training signal without any labeled data.
+  </p>
+
+  <table>
+    <caption>Table 1. Comparison of the five paradigms by type, memory footprint, and intended use.</caption>
+    <thead>
+      <tr><th>Algorithm</th><th>Type</th><th>Memory</th><th>Signal</th><th>Best for</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GRPO</td><td>Critic-free policy gradient</td><td>Ultra-low (single model)</td><td>Group-relative advantage</td><td>Verifiable-outcome reasoning</td></tr>
+      <tr><td>CSAO</td><td>Step-level policy gradient</td><td>Low</td><td>Counterfactual pivot credit</td><td>Multi-step arithmetic / proofs</td></tr>
+      <tr><td>DPO</td><td>Online preference</td><td>Low (LoRA reference)</td><td>Bradley–Terry margin</td><td>Direct contrastive optimization</td></tr>
+      <tr><td>PPO</td><td>Actor–critic</td><td>Moderate (dual model)</td><td>Generalized advantage (GAE)</td><td>Continuous reward surfaces</td></tr>
+      <tr><td>Self-Play</td><td>Multi-agent duel</td><td>Ultra-low (role-swapped)</td><td>Verified payoff matrix</td><td>Unsupervised post-training</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>Systems Techniques for Small-Model Stability</h2>
+  <h3>4.1 Zero-Overhead LoRA Reference Pass</h3>
+  <p>
+    Preference and KL-regularized methods require evaluating a frozen reference policy. Keeping a second full copy of the model is often the single largest memory cost at small scale. When the policy is trained with LoRA adapters, the framework instead computes the reference forward pass by temporarily disabling the adapters on the same weights (<code>with model.disable_adapter():</code>). This recovers the base model's distribution exactly while adding zero parameter overhead, which is what makes DPO and KL-regularized GRPO feasible inside 8&nbsp;GB of unified memory.
+  </p>
+  <h3>4.2 Clamped Low-Variance KL Estimator</h3>
+  <p>
+    The framework uses the low-variance Schulman KL estimator, which is exactly zero when the policy equals the reference — a property asserted as the <em>zero-KL invariant</em> in the tests. To prevent explosive gradients under large distribution shifts, the exponentiated log-ratios are clamped to a bounded range before entering the loss. Together these keep updates well-conditioned even when a small model's distribution moves sharply between steps.
+  </p>
+  <h3>4.3 Phase-Gated Deliberation</h3>
+  <p>
+    Exploration is modulated by reasoning phase rather than held constant. During the opening of a <code>&lt;think&gt;</code> block the estimator adds an entropy bonus to encourage diverse hypotheses; during intermediate deduction entropy is neutral; and as the model approaches its <code>&lt;answer&gt;</code> it applies an entropy penalty to force a sharp, deterministic collapse. Cognitive-anchor rewards reinforce explicit self-correction triggers when entropy spikes, encouraging the model to re-check its own work.
+  </p>
+
+  <h2><span class="num">5</span>Reward Functions and Environments</h2>
+  <p>
+    Rewards are composed from small, testable pieces: a reasoning-format reward, a math-correctness reward, a process reward model (PRM) for intermediate steps, a self-correction bonus, and a complexity-calibrated compute reward that discourages spending long chains on trivial problems. Environments range from a one-shot in-context arithmetic generator, through multi-step GSM8K word problems, to a dynamic five-tier curriculum that adapts difficulty to the model's current mastery, and finally the Prover–Skeptic duel. Because rewards and environments are independent modules, any reward can be paired with any environment and any algorithm.
+  </p>
+
+  <h2><span class="num">6</span>Verification</h2>
+  <p>
+    Numerical correctness is treated as a first-class feature. The test suite spans three categories. <strong>Mathematical invariants</strong> assert the zero-KL identity, zero-sum GRPO advantages, Bradley–Terry skew symmetry, leave-one-out unbiasedness, and DPO gradient monotonicity. <strong>Adversarial stress tests</strong> cover zero-variance reward groups, extreme ragged batches (a one-token completion beside a 128-token one), NaN/Inf gradient guards, and multi-iteration memory-stability checks. <strong>Property-based fuzzing</strong> throws malformed arithmetic, division by zero, float overflow, and corrupted markup tags at the parsers. Keeping these green is the framework's definition of "working," and it is what lets the systems techniques above be trusted.
+  </p>
+
+  <h2><span class="num">7</span>Discussion and Limitations</h2>
+  <p>
+    This is a framework report, not a benchmark paper. It does not claim state-of-the-art scores or that small models can match large ones on reasoning; it claims that the tooling for verifiable-reward RL can be made memory-frugal, numerically stable, modular, and testable at small scale. The most transferable ideas are step-level counterfactual credit assignment, the zero-overhead LoRA reference, and phase-gated exploration, none of which are specific to small models. Limitations include the modest set of reasoning environments, the focus on arithmetic-style verifiable rewards, and the fact that self-play quality is bounded by the shared model's own competence.
+  </p>
+
+  <h2><span class="num">8</span>Conclusion</h2>
+  <p>
+    <em>slm-rl</em> shows that serious reasoning RL does not have to be a large-scale, large-budget activity. By designing around the constraints of small models — narrow competence, sensitivity to exploration, and tight memory — and by enforcing correctness through invariants and fuzzing, the framework turns a laptop-class accelerator into a legitimate environment for studying credit assignment and self-supervision. The next steps are richer environments beyond arithmetic, stronger process-level rewards, and a careful empirical comparison of the five paradigms under matched compute.
+  </p>
+
+  <h2><span class="num">9</span>Reproducibility</h2>
+  <p>
+    The framework ships a unified CLI. Representative commands include GRPO with LoRA on GSM8K
+    (<code>uv run python train.py --model HuggingFaceTB/SmolLM2-135M-Instruct --lora --env real_gsm8k --algorithm grpo --advantage-type tournament --steps 10</code>),
+    step-level optimization (<code>uv run python train.py --algorithm csao --deliberation</code>),
+    online DPO (<code>uv run python train.py --algorithm dpo</code>),
+    and the self-play duel (<code>uv run python train.py --self-play</code>).
+    The full test suite runs with <code>uv run pytest tests/ -v</code>. Source and documentation are available at
+    <a href="https://github.com/threatthriver/slm-rl">github.com/threatthriver/slm-rl</a>.
+  </p>
+
+  <h2><span class="num">10</span>References</h2>
+  <ol class="refs">
+    <li>Schulman, J. et al. Approximate KL divergence estimators. Technical note on low-variance KL estimation.</li>
+    <li>Shao, Z. et al. Group Relative Policy Optimization for reasoning language models.</li>
+    <li>Rafailov, R. et al. Direct Preference Optimization: your language model is secretly a reward model.</li>
+    <li>Schulman, J. et al. Proximal Policy Optimization algorithms.</li>
+    <li>Hu, E. et al. LoRA: low-rank adaptation of large language models.</li>
+    <li>Cobbe, K. et al. Training verifiers to solve math word problems (GSM8K).</li>
+    <li>Allal, L. et al. SmolLM2: small yet capable language models.</li>
+  </ol>
+
+  <footer class="paper-foot">
+    <span>Aniket Kumar · slm-rl</span>
+    <span>Technical Report · September 2026</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,6 +1,13 @@
 export const OXPID_ARTICLE_PATH =
   "/articles/training-a-1-1b-language-model-for-330" as const;
 
+export const SLM_RL_ARTICLE_PATH =
+  "/articles/reinforcement-learning-for-small-language-models" as const;
+
+type PublishedArticlePath =
+  | typeof OXPID_ARTICLE_PATH
+  | typeof SLM_RL_ARTICLE_PATH;
+
 interface ArticlePreviewBase {
   index: string;
   title: string;
@@ -10,7 +17,7 @@ interface ArticlePreviewBase {
 
 interface PublishedArticlePreview extends ArticlePreviewBase {
   stage: "Published";
-  to: typeof OXPID_ARTICLE_PATH;
+  to: PublishedArticlePath;
   publishedAt: string;
   readTime: string;
 }
@@ -28,6 +35,17 @@ export const articlePreviews: readonly ArticlePreview[] = [
   {
     index: "A01",
     stage: "Published",
+    to: SLM_RL_ARTICLE_PATH,
+    publishedAt: "2026-09-09",
+    readTime: "9 min read",
+    title: "Teaching small language models to reason with reinforcement learning",
+    excerpt:
+      "A modular RL framework for small language models—five algorithmic paradigms, step-level credit assignment, adversarial self-play, and memory-efficient training on consumer hardware.",
+    topics: ["Reinforcement learning", "Reasoning", "Systems"],
+  },
+  {
+    index: "A02",
+    stage: "Published",
     to: OXPID_ARTICLE_PATH,
     publishedAt: "2026-09-08",
     readTime: "7 min read",
@@ -37,7 +55,7 @@ export const articlePreviews: readonly ArticlePreview[] = [
     topics: ["Language models", "Training systems", "Research"],
   },
   {
-    index: "A02",
+    index: "A03",
     stage: "Research notes",
     title: "The operator loop beyond another model call",
     excerpt:
@@ -45,7 +63,7 @@ export const articlePreviews: readonly ArticlePreview[] = [
     topics: ["Agents", "MCP"],
   },
   {
-    index: "A03",
+    index: "A04",
     stage: "Outline",
     title: "Shipping before certainty",
     excerpt:

@@ -4,7 +4,7 @@ import { ArrowRight, BookOpenText, CircleCheck, PenLine } from "lucide-react";
 import { SectionReveal } from "@/components/effects/section-reveal";
 import {
   articlePreviews,
-  OXPID_ARTICLE_PATH,
+  SLM_RL_ARTICLE_PATH,
   type ArticlePreview,
 } from "@/data/articles";
 import { cn } from "@/lib/utils";
@@ -94,13 +94,13 @@ export function Article() {
               Now published
             </p>
             <p className="mt-1.5 font-display text-2xl font-semibold tracking-[-0.045em] sm:text-3xl">
-              One model, five graphs, and every expensive lesson.
+              Teaching small models to reason, and every lesson behind it.
             </p>
           </div>
         </div>
 
         <Link
-          to={OXPID_ARTICLE_PATH}
+          to={SLM_RL_ARTICLE_PATH}
           className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-mono-tag text-[10px] font-medium uppercase tracking-[0.12em] text-bone transition-transform hover:-translate-y-0.5"
         >
           Read the article
