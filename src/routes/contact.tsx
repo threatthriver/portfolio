@@ -1,13 +1,14 @@
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Building2, Mail, MapPin, Send } from "lucide-react";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { Mail, MapPin, Building2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SocialLinks } from "@/components/sections/social-links";
+import { z } from "zod";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { SocialLinks } from "@/components/sections/social-links";
+import { Button } from "@/components/ui/button";
 import { profile, socials } from "@/data/profile";
 
 export const Route = createFileRoute("/contact")({
@@ -15,14 +16,18 @@ export const Route = createFileRoute("/contact")({
 });
 
 const schema = z.object({
-  name: z.string().min(2, "Name is too short"),
-  email: z.string().email("Invalid email"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  name: z.string().min(2, "Enter at least 2 characters"),
+  email: z.string().email("Enter a valid email address"),
+  message: z.string().min(10, "Tell me a little more — at least 10 characters"),
 });
 
 type FormValues = z.infer<typeof schema>;
 
+const INPUT_CLASS =
+  "w-full rounded-2xl border border-foreground/15 bg-paper/60 px-4 py-3.5 text-base text-foreground outline-none transition placeholder:text-ink-faint focus:border-accent focus:bg-surface focus:ring-4 focus:ring-accent/10";
+
 function ContactPage() {
+  const reduceMotion = useReducedMotion();
   const {
     register,
     handleSubmit,
@@ -35,171 +40,176 @@ function ContactPage() {
   const onSubmit = async (values: FormValues) => {
     const subject = `${values.name} — portfolio`;
     const body = `${values.message}\n\nFrom: ${values.email}`;
-    const href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     try {
       window.location.href = href;
-      await new Promise((r) => setTimeout(r, 200));
-      toast.success("Opening your mail client…");
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
+      toast.success("Opening your email app…");
       reset();
     } catch {
-      toast.error("Something went wrong.");
+      toast.error(`Could not open your email app. Write to ${profile.email}.`);
     }
   };
 
   return (
-    <section className="py-12 md:py-20">
+    <section className="pb-12 pt-16 sm:pb-20 sm:pt-24">
       <SectionHeading
-        index="06"
-        label="Contact"
-        title="Get in touch"
-        description="Drop a note about what you're working on — collabs, OSS, or just to say hi."
+        index="C01"
+        label="Open channel"
+        as="h1"
+        size="page"
+        title={
+          <>
+            Let’s make contact<span className="font-serif-accent font-normal italic text-accent">.</span>
+          </>
+        }
+        description="Have a project, open-source idea, or difficult system to think through? Send the context and I’ll take a look."
       />
 
-      <div className="mt-10 grid grid-cols-12 gap-5 sm:mt-12 sm:gap-6">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
+      <div className="mt-10 grid gap-5 lg:grid-cols-12 sm:mt-14">
+        <motion.aside
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="col-span-12 md:col-span-7"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="relative overflow-hidden rounded-[2rem] bg-foreground p-6 text-bone sm:p-8 lg:col-span-5"
         >
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="space-y-6"
-            noValidate
-          >
-            <Field label="Name" index="01" error={errors.name?.message}>
+          <span aria-hidden className="absolute -right-20 -top-20 h-56 w-56 rounded-full border-[34px] border-accent" />
+          <div className="relative flex h-full min-h-[34rem] flex-col">
+            <div>
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-signal text-signal-foreground">
+                <Send className="h-5 w-5" />
+              </span>
+              <h2 className="mt-7 font-display text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-5xl">
+                The best work starts with a clear
+                <span className="font-serif-accent font-normal italic text-signal"> brief.</span>
+              </h2>
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-bone/60">{profile.shortBio}</p>
+            </div>
+
+            <dl className="mt-10 space-y-3 border-t border-bone/15 pt-6">
+              <ContactDetail icon={<Mail className="h-4 w-4" />} label="Email">
+                <a href={`mailto:${profile.email}`} className="break-all transition-colors hover:text-signal">
+                  {profile.email}
+                </a>
+              </ContactDetail>
+              <ContactDetail icon={<MapPin className="h-4 w-4" />} label="Based in">
+                {profile.location}
+              </ContactDetail>
+              <ContactDetail icon={<Building2 className="h-4 w-4" />} label="Building">
+                {profile.org}
+              </ContactDetail>
+            </dl>
+
+            <div className="mt-auto pt-10">
+              <p className="font-mono-tag text-[9px] uppercase tracking-[0.14em] text-bone/65">Elsewhere</p>
+              <SocialLinks tone="dark" size="sm" links={socials} className="mt-3" />
+            </div>
+          </div>
+        </motion.aside>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="surface-card rounded-[2rem] p-6 sm:p-8 lg:col-span-7 lg:p-10"
+        >
+          <div className="flex items-start justify-between gap-5 border-b border-foreground/15 pb-6">
+            <div>
+              <p className="font-mono-tag text-[9px] uppercase tracking-[0.14em] text-accent">Message composer</p>
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.045em] sm:text-3xl">What are you working on?</h2>
+            </div>
+            <ArrowUpRight className="hidden h-5 w-5 text-accent sm:block" />
+          </div>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-7 space-y-6" noValidate aria-label="Contact Aniket">
+            <Field id="contact-name" label="Your name" index="01" error={errors.name?.message}>
               <input
+                id="contact-name"
+                type="text"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "contact-name-error" : undefined}
                 {...register("name")}
-                className="w-full border-b-[1.5px] border-foreground bg-transparent py-2 font-mono-tag text-sm uppercase tracking-widest outline-none focus:bg-foreground/5"
-                placeholder="Your name"
+                className={INPUT_CLASS}
+                placeholder="How should I address you?"
               />
             </Field>
-            <Field label="Email" index="02" error={errors.email?.message}>
+
+            <Field id="contact-email" label="Email address" index="02" error={errors.email?.message}>
               <input
+                id="contact-email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "contact-email-error" : undefined}
                 {...register("email")}
-                className="w-full border-b-[1.5px] border-foreground bg-transparent py-2 font-mono-tag text-sm uppercase tracking-widest outline-none focus:bg-foreground/5"
+                className={INPUT_CLASS}
                 placeholder="you@domain.com"
               />
             </Field>
-            <Field label="Message" index="03" error={errors.message?.message}>
+
+            <Field id="contact-message" label="Project context" index="03" error={errors.message?.message}>
               <textarea
+                id="contact-message"
+                rows={7}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "contact-message-error" : "contact-message-hint"}
                 {...register("message")}
-                rows={4}
-                className="w-full resize-y border-[1.5px] border-foreground bg-transparent p-3 text-sm outline-none focus:bg-foreground/5"
-                placeholder="What are you building?"
+                className={`${INPUT_CLASS} min-h-40 resize-y`}
+                placeholder="The problem, ambition, constraints, timeline…"
               />
+              {!errors.message && (
+                <p id="contact-message-hint" className="mt-2 text-xs leading-relaxed text-ink-faint">
+                  A little context makes for a much better first reply.
+                </p>
+              )}
             </Field>
-            <div className="flex flex-col items-stretch gap-4 border-t-[1.5px] border-foreground pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-                Submits via your mail client
+
+            <div className="flex flex-col gap-4 border-t border-foreground/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-xs font-mono-tag text-[9px] uppercase leading-relaxed tracking-[0.11em] text-ink-faint">
+                This opens your email app with the message pre-filled.
               </p>
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                size="lg"
-                className="ink-btn"
-              >
-                {isSubmitting ? "Sending…" : "Send message →"}
+              <Button type="submit" disabled={isSubmitting} size="lg" className="shrink-0">
+                {isSubmitting ? "Opening email app…" : "Open in email app"}
+                <ArrowUpRight className="h-4 w-4" />
               </Button>
             </div>
           </form>
         </motion.div>
-
-        <motion.aside
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          className="col-span-12 md:col-span-5"
-        >
-          <div className="border-[1.5px] border-foreground">
-            <div className="flex items-center justify-between border-b-[1.5px] border-foreground p-5">
-              <h3 className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.25em]">
-                Direct
-              </h3>
-              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-                § 06.A
-              </span>
-            </div>
-            <ul className="divide-y-[1.5px] divide-foreground/20">
-              <li className="flex items-center justify-between p-5">
-                <span className="inline-flex items-center gap-3 font-mono-tag text-xs uppercase tracking-widest">
-                  <Mail className="h-4 w-4" /> Email
-                </span>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="font-mono-tag text-xs uppercase tracking-widest hover:underline"
-                >
-                  {profile.email}
-                </a>
-              </li>
-              <li className="flex items-center justify-between p-5">
-                <span className="inline-flex items-center gap-3 font-mono-tag text-xs uppercase tracking-widest">
-                  <MapPin className="h-4 w-4" /> Based
-                </span>
-                <span className="font-mono-tag text-xs uppercase tracking-widest">
-                  {profile.location}
-                </span>
-              </li>
-              <li className="flex items-center justify-between p-5">
-                <span className="inline-flex items-center gap-3 font-mono-tag text-xs uppercase tracking-widest">
-                  <Building2 className="h-4 w-4" /> Building
-                </span>
-                <span className="font-mono-tag text-xs uppercase tracking-widest">
-                  {profile.org}
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="mt-6 border-[1.5px] border-foreground">
-            <div className="flex items-center justify-between border-b-[1.5px] border-foreground p-5">
-              <h3 className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.25em]">
-                Elsewhere
-              </h3>
-              <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-                § 06.B
-              </span>
-            </div>
-            <div className="p-5">
-              <SocialLinks size="md" links={socials} />
-            </div>
-          </div>
-        </motion.aside>
       </div>
     </section>
   );
 }
 
-function Field({
-  label,
-  index,
-  error,
-  children,
-}: {
-  label: string;
-  index: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
+function ContactDetail({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <label className="block">
-      <div className="flex items-baseline justify-between">
-        <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em]">
-          {label}
-        </span>
-        <span className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-          / {index}
-        </span>
+    <div className="grid grid-cols-[auto_1fr] gap-3 rounded-2xl bg-bone/5 p-4">
+      <span className="mt-0.5 text-signal">{icon}</span>
+      <div className="min-w-0">
+        <dt className="font-mono-tag text-[8px] uppercase tracking-[0.12em] text-bone/65">{label}</dt>
+        <dd className="mt-1 text-sm text-bone/80">{children}</dd>
       </div>
-      <div className="mt-1">{children}</div>
+    </div>
+  );
+}
+
+function Field({ id, label, index, error, children }: { id: string; label: string; index: string; error?: string; children: ReactNode }) {
+  return (
+    <div>
+      <div className="mb-2.5 flex items-baseline justify-between gap-4">
+        <label htmlFor={id} className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.12em]">
+          {label}
+        </label>
+        <span className="font-mono-tag text-[9px] uppercase tracking-[0.12em] text-ink-faint">{index}</span>
+      </div>
+      {children}
       {error && (
-        <span className="mt-1 block font-mono-tag text-[10px] uppercase tracking-widest text-red-600">
-          ⚠ {error}
-        </span>
+        <p id={`${id}-error`} role="alert" className="mt-2 font-mono-tag text-[10px] leading-relaxed text-red-700">
+          {error}
+        </p>
       )}
-    </label>
+    </div>
   );
 }

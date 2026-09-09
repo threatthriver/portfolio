@@ -2,46 +2,55 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionReveal } from "@/components/effects/section-reveal";
 import { ProjectCard } from "@/components/sections/project-card";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { highlightedProjects, projects } from "@/data/projects";
-import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function ProjectsPreview() {
   return (
-    <section className="py-12 sm:py-16">
+    <section className="section-space">
       <SectionReveal
-        index="05"
+        index="03"
         label="Selected work"
-        title="Things I've built"
-        description="A few highlights — see the full archive on the projects page."
+        title={
+          <>
+            Built to leave the <span className="font-serif-accent font-normal italic text-accent">prototype.</span>
+          </>
+        }
+        description="Selected experiments, products, and systems from a growing body of work."
       />
 
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {highlightedProjects.map((project, i) => (
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-12 sm:mt-14">
+        {highlightedProjects.map((project, index) => (
           <ProjectCard
             key={project.name}
             project={project}
-            index={i + 1}
-            delay={i * 0.07}
+            index={index + 1}
+            delay={Math.min(index * 0.05, 0.2)}
+            featured={index < 2}
+            className={cn(
+              "md:col-span-1",
+              index < 2 ? "lg:col-span-6" : "lg:col-span-4"
+            )}
           />
         ))}
       </div>
 
-      <div className="mt-8 flex flex-col items-start gap-4 border-t-[1.5px] border-foreground pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-          {highlightedProjects.length} of {projects.length} — see all
-        </p>
+      <div className="mt-6 flex flex-col gap-5 rounded-[2rem] bg-signal p-6 text-signal-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p className="font-mono-tag text-[9px] font-medium uppercase tracking-[0.14em] opacity-60">
+            The wider archive
+          </p>
+          <p className="mt-2 font-display text-2xl font-semibold tracking-[-0.05em] sm:text-3xl">
+            {projects.length} projects and counting.
+          </p>
+        </div>
         <Link
           to="/projects"
           data-cursor="drag"
-          className={cn(
-            buttonVariants({ variant: "outline", size: "md" }),
-            "ink-btn ink-btn-outline"
-          )}
+          className={buttonVariants({ variant: "default", size: "lg" })}
         >
-          <span className="relative z-10 inline-flex items-center gap-2">
-            Full archive <ArrowRight className="h-4 w-4" />
-          </span>
+          Full archive <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </section>

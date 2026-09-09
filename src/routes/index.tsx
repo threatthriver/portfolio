@@ -1,25 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero } from "@/components/sections/hero";
-import { Currently } from "@/components/sections/currently";
-import { About } from "@/components/sections/about";
-import { TechStack } from "@/components/sections/tech-stack";
-import { ProjectsPreview } from "@/components/sections/projects-preview";
-import { ContactCta } from "@/components/sections/contact-cta";
 import { Marquee } from "@/components/effects/marquee";
+import { About } from "@/components/sections/about";
+import { ContactCta } from "@/components/sections/contact-cta";
+import { Currently } from "@/components/sections/currently";
+import { Hero } from "@/components/sections/hero";
+import { ProjectsPreview } from "@/components/sections/projects-preview";
+import { TechStack } from "@/components/sections/tech-stack";
+import { profile } from "@/data/profile";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
 const MARQUEE_ITEMS = [
-  "Aniket Kumar",
-  "Senderwire",
-  "Ranchi, IN",
-  "Threatthriver",
-  "Index 2026",
-  "AI · ML · Web",
-  "Building in Public",
-  "Open to OSS",
+  profile.name,
+  profile.org,
+  profile.location,
+  `@${profile.handle}`,
+  "AI systems",
+  "Modern web",
+  "Open source",
+  ...profile.askMeAbout,
 ];
 
 function HomePage() {
@@ -27,10 +28,10 @@ function HomePage() {
     <>
       <Hero />
       <Currently />
+      <ProjectsPreview />
       <About />
       <TechStack />
-      <ProjectsPreview />
-      <Marquee items={MARQUEE_ITEMS} speed={50} />
+      <Marquee items={MARQUEE_ITEMS} speed={42} />
       <ContactCta />
     </>
   );

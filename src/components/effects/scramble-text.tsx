@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface ScrambleTextProps {
   text: string;
@@ -18,68 +18,62 @@ export function ScrambleText({
   delay = 0,
   playKey,
 }: ScrambleTextProps) {
-  const [display, setDisplay] = useState(() =>
-    text.split("").map(() => " ")
-  );
-  const rafRef = useRef<number | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [display, setDisplay] = useState(() => text.split("").map(() => " "));
+  const frame = useRef<number | null>(null);
 
   useEffect(() => {
     const target = text.split("");
+    if (reduceMotion) {
+      setDisplay(target);
+      return;
+    }
+
     const total = target.length;
     const lockedAt: number[] = new Array(total).fill(-1);
     const startTime = performance.now() + delay;
 
     const tick = (now: number) => {
       if (now < startTime) {
-        rafRef.current = requestAnimationFrame(tick);
+        frame.current = requestAnimationFrame(tick);
         return;
       }
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / (total * speed));
-      for (let i = 0; i < total; i++) {
-        if (lockedAt[i] !== -1) continue;
-        const charProgress = i / total;
-        if (charProgress < progress) {
-          lockedAt[i] = now;
-        }
+
+      const progress = Math.min(1, (now - startTime) / (total * speed));
+      for (let index = 0; index < total; index += 1) {
+        if (lockedAt[index] === -1 && index / total < progress) lockedAt[index] = now;
       }
-      setDisplay((prev) => {
-        const next = [...prev];
-        for (let i = 0; i < total; i++) {
-          if (lockedAt[i] !== -1) {
-            next[i] = target[i];
-          } else if (target[i] === " ") {
-            next[i] = " ";
-          } else {
-            next[i] = CHARS[Math.floor(Math.random() * CHARS.length)];
-          }
-        }
-        return next;
-      });
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else {
-        setDisplay(target);
-      }
+
+      setDisplay(
+        target.map((character, index) => {
+          if (lockedAt[index] !== -1 || character === " ") return character;
+          return CHARS[Math.floor(Math.random() * CHARS.length)];
+        })
+      );
+
+      if (progress < 1) frame.current = requestAnimationFrame(tick);
+      else setDisplay(target);
     };
 
-    rafRef.current = requestAnimationFrame(tick);
+    frame.current = requestAnimationFrame(tick);
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
     };
-  }, [text, speed, delay, playKey]);
+  }, [text, speed, delay, playKey, reduceMotion]);
+
+  const characters = reduceMotion ? text.split("") : display;
 
   return (
     <motion.span
       aria-label={text}
       className={className}
-      initial={{ opacity: 0, y: 8 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: delay / 1000 }}
     >
-      {display.map((char, i) => (
-        <span key={i} aria-hidden>
-          {char}
+      {characters.map((character, index) => (
+        <span key={index} aria-hidden>
+          {character}
         </span>
       ))}
     </motion.span>

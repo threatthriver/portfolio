@@ -9,32 +9,45 @@ interface Social {
 
 interface SocialLinksProps {
   size?: "sm" | "md" | "list";
-  links?: Social[];
+  tone?: "light" | "dark";
+  links?: readonly Social[];
   className?: string;
 }
 
-export function SocialLinks({ size = "sm", links = [], className }: SocialLinksProps) {
+export function SocialLinks({
+  size = "sm",
+  tone = "light",
+  links = [],
+  className,
+}: SocialLinksProps) {
+  const dark = tone === "dark";
+
   if (size === "list") {
     return (
-      <ul className={cn("space-y-2", className)}>
-        {links.map((s) => {
-          const Icon = SOCIAL_ICON_MAP[s.icon];
+      <ul className={cn("space-y-1", className)}>
+        {links.map((social) => {
+          const Icon = SOCIAL_ICON_MAP[social.icon];
+          const external = social.icon !== "mail";
           return (
-            <li key={s.label}>
+            <li key={social.label}>
               <a
-                href={s.href}
-                target={s.icon === "mail" ? undefined : "_blank"}
-                rel={s.icon === "mail" ? undefined : "noreferrer"}
+                href={social.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                aria-label={`${social.label}${external ? " (opens in a new tab)" : ""}`}
                 data-cursor="drag"
-                className="group flex items-center justify-between border-b-[1.5px] border-foreground/30 py-2 transition-colors hover:border-foreground"
+                className={cn(
+                  "group flex items-center justify-between rounded-xl border-b px-1 py-2.5 transition-colors",
+                  dark
+                    ? "border-bone/15 text-bone/70 hover:border-signal hover:text-bone"
+                    : "border-foreground/15 text-ink-soft hover:border-accent hover:text-foreground"
+                )}
               >
                 <span className="inline-flex items-center gap-3">
                   <Icon className="h-4 w-4" />
-                  <span className="font-mono-tag text-xs uppercase tracking-widest">
-                    {s.label}
-                  </span>
+                  <span className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.1em]">{social.label}</span>
                 </span>
-                <span className="font-mono-tag text-xs text-ink-soft transition-transform group-hover:translate-x-1 group-hover:text-foreground">
+                <span aria-hidden className={cn("font-mono-tag text-xs transition-transform group-hover:translate-x-1", dark ? "text-signal" : "text-accent")}>
                   ↗
                 </span>
               </a>
@@ -47,19 +60,29 @@ export function SocialLinks({ size = "sm", links = [], className }: SocialLinksP
 
   if (size === "md") {
     return (
-      <ul className={cn("flex flex-col gap-2", className)}>
-        {links.map((s) => {
-          const Icon = SOCIAL_ICON_MAP[s.icon];
+      <ul className={cn("grid gap-2 sm:grid-cols-2", className)}>
+        {links.map((social) => {
+          const Icon = SOCIAL_ICON_MAP[social.icon];
+          const external = social.icon !== "mail";
           return (
-            <li key={s.label}>
+            <li key={social.label}>
               <a
-                href={s.href}
-                target={s.icon === "mail" ? undefined : "_blank"}
-                rel={s.icon === "mail" ? undefined : "noreferrer"}
-                className="inline-flex items-center gap-3 border-[1.5px] border-foreground bg-background px-4 py-2.5 font-mono-tag text-xs uppercase tracking-widest transition-all duration-200 hover:hard-shadow-sm"
+                href={social.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                aria-label={`${social.label}${external ? " (opens in a new tab)" : ""}`}
+                data-cursor="drag"
+                className={cn(
+                  "group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 font-mono-tag text-[10px] font-medium uppercase tracking-[0.1em] transition-all hover:-translate-y-0.5",
+                  dark
+                    ? "border-bone/15 bg-bone/5 text-bone hover:border-signal hover:bg-signal hover:text-foreground"
+                    : "border-foreground/15 bg-surface text-foreground hover:border-accent hover:bg-accent-tint"
+                )}
               >
-                <Icon className="h-4 w-4" />
-                <span>{s.label}</span>
+                <span className="inline-flex items-center gap-3">
+                  <Icon className="h-4 w-4" /> {social.label}
+                </span>
+                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">↗</span>
               </a>
             </li>
           );
@@ -70,16 +93,23 @@ export function SocialLinks({ size = "sm", links = [], className }: SocialLinksP
 
   return (
     <ul className={cn("flex flex-wrap items-center gap-2", className)}>
-      {links.map((s) => {
-        const Icon = SOCIAL_ICON_MAP[s.icon];
+      {links.map((social) => {
+        const Icon = SOCIAL_ICON_MAP[social.icon];
+        const external = social.icon !== "mail";
         return (
-          <li key={s.label}>
+          <li key={social.label}>
             <a
-              href={s.href}
-              target={s.icon === "mail" ? undefined : "_blank"}
-              rel={s.icon === "mail" ? undefined : "noreferrer"}
-              aria-label={s.label}
-              className="inline-flex h-10 w-10 items-center justify-center border-[1.5px] border-foreground bg-background text-foreground transition-all hover:bg-foreground hover:text-background"
+              href={social.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noreferrer" : undefined}
+              aria-label={`${social.label}${external ? " (opens in a new tab)" : ""}`}
+              data-cursor="drag"
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all hover:-translate-y-0.5",
+                dark
+                  ? "border-bone/20 bg-bone/5 text-bone hover:border-signal hover:bg-signal hover:text-foreground"
+                  : "border-foreground/15 bg-surface text-foreground hover:border-accent hover:bg-accent hover:text-bone"
+              )}
             >
               <Icon className="h-4 w-4" />
             </a>

@@ -1,35 +1,50 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface MarqueeProps {
-  items: string[];
+  items: readonly string[];
   speed?: number;
   className?: string;
 }
 
 export function Marquee({ items, speed = 40, className }: MarqueeProps) {
-  const repeated = [...items, ...items, ...items, ...items];
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return (
+      <div className={cn("overflow-hidden rounded-[2rem] bg-foreground px-5 py-5 text-bone", className)}>
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          {items.map((item) => (
+            <span key={item} className="inline-flex items-center gap-3 font-mono-tag text-[10px] uppercase tracking-[0.14em]">
+              <span aria-hidden className="text-signal">✦</span> {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div
-      className={`relative overflow-hidden border-y-[1.5px] border-foreground bg-ink-deep text-bone ${className ?? ""}`}
-    >
+    <div className={cn("relative overflow-hidden rounded-[2rem] bg-foreground py-5 text-bone", className)}>
+      <p className="sr-only">{items.join(" · ")}</p>
       <motion.div
-        className="flex w-max items-center gap-8 py-3"
+        aria-hidden="true"
+        className="flex w-max"
         animate={{ x: ["0%", "-50%"] }}
-        transition={{
-          duration: speed,
-          ease: "linear",
-          repeat: Infinity,
-        }}
+        transition={{ duration: speed, ease: "linear", repeat: Infinity }}
       >
-        {repeated.map((item, i) => (
-          <span
-            key={`${item}-${i}`}
-            className="inline-flex items-center gap-8 whitespace-nowrap font-mono-tag text-xs uppercase tracking-[0.25em]"
-          >
-            {item}
-            <span aria-hidden>✦</span>
-          </span>
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex shrink-0 items-center">
+            {items.map((item) => (
+              <span
+                key={`${copy}-${item}`}
+                className="inline-flex items-center gap-7 whitespace-nowrap pl-7 font-mono-tag text-[11px] font-medium uppercase tracking-[0.16em]"
+              >
+                {item}
+                <span className="text-signal">✦</span>
+              </span>
+            ))}
+          </div>
         ))}
       </motion.div>
     </div>

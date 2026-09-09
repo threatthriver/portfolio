@@ -1,64 +1,57 @@
 import { Link } from "@tanstack/react-router";
-import { profile, socials } from "@/data/profile";
+import { ArrowUpRight } from "lucide-react";
 import { SocialLinks } from "@/components/sections/social-links";
+import { navigation } from "@/data/navigation";
+import { profile, socials } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t-[1.5px] border-foreground bg-background sm:mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-12">
-        <div className="grid grid-cols-12 gap-6">
-          <div className="col-span-12 md:col-span-5">
-            <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-              § Colophon
-            </p>
-            <p className="mt-3 font-display text-2xl font-bold tracking-tight">
-              {profile.name}
-            </p>
-            <p className="mt-2 max-w-xs text-sm text-ink-soft">
-              {profile.shortBio}
-            </p>
-          </div>
+    <footer className="relative z-10 mt-16 px-2 sm:mt-24 sm:px-3">
+      <div className="overflow-hidden rounded-t-[2rem] bg-foreground text-bone sm:rounded-t-[3rem]">
+        <div className="site-container py-10 sm:py-14">
+          <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr_0.8fr] lg:gap-14">
+            <div>
+              <p className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.16em] text-bone/65">
+                An independent signal from {profile.location}
+              </p>
+              <p className="mt-5 max-w-xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-5xl">
+                Building thoughtful systems for the
+                <span className="font-serif-accent font-normal italic text-signal"> real world.</span>
+              </p>
+            </div>
 
-          <div className="col-span-6 md:col-span-3">
-            <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-              Index
-            </p>
-            <ul className="mt-3 space-y-1 font-mono-tag text-xs uppercase tracking-widest">
-              <li>
-                <Link to="/" className="hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/projects" className="hover:underline">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:underline">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <div>
+              <p className="font-mono-tag text-[10px] uppercase tracking-[0.16em] text-bone/65">Navigate</p>
+              <ul className="mt-4 space-y-2">
+                {navigation.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      activeOptions={item.exact ? { exact: true } : undefined}
+                      className="group inline-flex items-center gap-2 rounded-full py-1 font-display text-lg transition-colors hover:text-bone"
+                      activeProps={{ className: "text-bone" }}
+                      inactiveProps={{ className: "text-bone/70" }}
+                    >
+                      {item.label}
+                      <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="col-span-6 md:col-span-4">
-            <p className="font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft">
-              Elsewhere
-            </p>
-            <div className="mt-3">
-              <SocialLinks size="list" links={socials} />
+            <div>
+              <p className="font-mono-tag text-[10px] uppercase tracking-[0.16em] text-bone/65">Find me online</p>
+              <div className="mt-4 [&_a]:border-bone/20 [&_a]:text-bone [&_a:hover]:border-signal [&_a:hover]:text-signal">
+                <SocialLinks tone="dark" size="list" links={socials} />
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-10 grid grid-cols-12 gap-6 border-t-[1.5px] border-foreground pt-6 sm:mt-12">
-          <p className="col-span-12 font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft md:col-span-6">
-            © {new Date().getFullYear()} {profile.name}. All rights reserved.
-          </p>
-          <p className="col-span-12 font-mono-tag text-[10px] uppercase tracking-[0.25em] text-ink-soft md:col-span-6 md:text-right">
-            Set in Fraunces & Inter. Built with Vite + React + TanStack.
-          </p>
+          <div className="mt-12 flex flex-col gap-4 border-t border-bone/15 pt-6 font-mono-tag text-[9px] uppercase tracking-[0.14em] text-bone/65 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} {profile.name}. Built with care.</p>
+            <p>Space Grotesk · Instrument Serif · IBM Plex Mono</p>
+          </div>
         </div>
       </div>
     </footer>

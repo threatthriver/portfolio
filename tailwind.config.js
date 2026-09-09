@@ -6,11 +6,16 @@ export default {
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        surface: "hsl(var(--surface))",
         bone: "hsl(var(--bone))",
         paper: "hsl(var(--paper))",
         sand: "hsl(var(--sand))",
         taupe: "hsl(var(--taupe))",
         clay: "hsl(var(--clay))",
+        signal: {
+          DEFAULT: "hsl(var(--signal))",
+          foreground: "hsl(var(--signal-ink))",
+        },
         accent: {
           DEFAULT: "hsl(var(--accent))",
           soft: "hsl(var(--accent-soft))",
@@ -36,8 +41,11 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 0.25rem)",
+        sm: "calc(var(--radius) - 0.5rem)",
+      },
+      boxShadow: {
+        float: "0 18px 60px hsl(var(--ink-deep) / 0.1)",
       },
     },
   },
