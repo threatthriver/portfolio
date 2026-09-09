@@ -24,6 +24,15 @@ const repoUrl = (name: string) => `https://github.com/threatthriver/${name}`;
 
 export const projects: Project[] = [
   {
+    name: "slm-rl",
+    description:
+      "Frontier reinforcement-learning framework and cognition studio for small language models — SmolLM2, LoRA, CSAO, GRPO, and self-play, optimised for Apple Silicon MPS.",
+    language: "Python",
+    stars: 0,
+    url: repoUrl("slm-rl"),
+    year: 2026,
+  },
+  {
     name: "symphony-pro-studio",
     description: "A studio app for composing and producing with the Symphony Pro workflow.",
     language: "JavaScript",
@@ -584,10 +593,10 @@ export const projects: Project[] = [
 ];
 
 export const highlightedProjects: Project[] = [
+  projects.find((p) => p.name === "slm-rl")!,
   projects.find((p) => p.name === "odysee")!,
   projects.find((p) => p.name === "senderwire-v2")!,
   projects.find((p) => p.name === "x64-browser")!,
   projects.find((p) => p.name === "social-vision")!,
   projects.find((p) => p.name === "symphony-pro-studio")!,
-  projects.find((p) => p.name === "Studyverse")!,
 ];
