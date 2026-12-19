@@ -78,7 +78,7 @@ export function MobileNav() {
           restoreFocus.current = true;
           setOpen(true);
         }}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-foreground/15 bg-paper text-foreground transition-colors hover:border-accent hover:bg-accent-tint md:hidden"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:border-accent hover:text-accent md:hidden"
       >
         <Menu className="h-4 w-4" />
       </button>
@@ -91,22 +91,22 @@ export function MobileNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
-          initial={reduceMotion ? false : { opacity: 0, y: -16 }}
+          initial={reduceMotion ? false : { opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[90] overflow-y-auto bg-surface border border-foreground/15 text-bone md:hidden"
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-[90] overflow-y-auto bg-background text-foreground md:hidden"
         >
-          <div className="flex min-h-full flex-col px-5 pb-8 pt-4 sm:px-7">
-            <div className="flex items-center justify-between border-b border-bone/15 pb-4">
+          <div className="flex min-h-full flex-col px-5 pb-8 pt-3.5 sm:px-7">
+            <div className="flex items-center justify-between border-b border-border pb-3.5">
               <Link
                 to="/"
                 onClick={() => closeMenu(location.pathname === "/")}
-                className="inline-flex items-center gap-2.5 rounded-full"
+                className="inline-flex items-center gap-2.5"
               >
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-signal font-display text-sm font-bold text-signal-foreground">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-foreground font-display text-xs font-bold text-background">
                   AK
                 </span>
-                <span className="font-display text-base font-semibold tracking-[-0.04em]">
+                <span className="font-grotesk text-[15px] font-semibold">
                   {profile.name}
                 </span>
               </Link>
@@ -115,46 +115,41 @@ export function MobileNav() {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => closeMenu(true)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-bone/20 text-bone transition-colors hover:bg-bone hover:text-foreground"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <nav aria-label="Mobile primary" className="py-8">
+            <nav aria-label="Mobile primary" className="py-6">
               <ul>
                 {navigation.map((item) => (
-                  <li key={item.to} className="border-b border-bone/15">
+                  <li key={item.to} className="border-b border-border">
                     <Link
                       to={item.to}
                       activeOptions={item.exact ? { exact: true } : undefined}
                       onClick={() => closeMenu(location.pathname === item.to)}
-                      className="group flex items-center justify-between gap-5 rounded-lg py-5 transition-colors hover:text-bone"
-                      activeProps={{ className: "text-bone" }}
-                      inactiveProps={{ className: "text-bone/65" }}
+                      className="group flex items-center justify-between py-4 transition-colors hover:text-accent"
+                      activeProps={{ className: "text-accent" }}
+                      inactiveProps={{ className: "text-foreground" }}
                     >
-                      <span className="font-display text-[clamp(2.5rem,13vw,5rem)] font-semibold leading-none tracking-[-0.065em]">
+                      <span className="font-display text-2xl font-semibold">
                         {item.label}
                       </span>
-                      <span className="flex items-center gap-2 font-mono-tag text-[10px] uppercase tracking-[0.16em]">
-                        {item.index}
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
 
-            <div className="mt-auto grid gap-7 pt-8 sm:grid-cols-2 sm:items-end">
+            <div className="mt-auto space-y-5 pt-6">
               <div>
-                <p className="font-mono-tag text-[10px] uppercase tracking-[0.16em] text-bone/65">Elsewhere</p>
-                <div className="mt-3 [&_a]:border-bone/20 [&_a]:text-bone [&_a:hover]:border-signal [&_a:hover]:text-signal">
-                  <SocialLinks tone="dark" size="sm" links={socials} />
-                </div>
+                <p className="text-xs font-medium text-ink-faint">Profiles</p>
+                <SocialLinks size="sm" links={socials} className="mt-3" />
               </div>
-              <p className="font-mono-tag text-[10px] uppercase tracking-[0.16em] text-bone/65 sm:text-right">
-                © {new Date().getFullYear()} {profile.handle}
+              <p className="text-xs text-ink-faint">
+                © {new Date().getFullYear()} {profile.name}
               </p>
             </div>
           </div>

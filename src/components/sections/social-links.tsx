@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { SOCIAL_ICON_MAP, type SocialIcon } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
@@ -24,32 +25,28 @@ export function SocialLinks({
 
   if (size === "list") {
     return (
-      <ul className={cn("space-y-1", className)}>
+      <ul className={cn("divide-y divide-border", className)}>
         {links.map((social) => {
           const Icon = SOCIAL_ICON_MAP[social.icon];
-          const external = social.icon !== "mail";
           return (
             <li key={social.label}>
               <a
                 href={social.href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                aria-label={`${social.label}${external ? " (opens in a new tab)" : ""}`}
-                data-cursor="drag"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${social.label} (opens in a new tab)`}
                 className={cn(
-                  "group flex items-center justify-between rounded-xl border-b px-1 py-2.5 transition-colors",
+                  "group flex items-center justify-between py-3 text-sm font-medium transition-colors",
                   dark
-                    ? "border-bone/15 text-bone/70 hover:border-signal hover:text-bone"
-                    : "border-foreground/15 text-ink-soft hover:border-accent hover:text-foreground"
+                    ? "text-white/80 hover:text-white"
+                    : "text-foreground hover:text-accent"
                 )}
               >
                 <span className="inline-flex items-center gap-3">
-                  <Icon className="h-4 w-4" />
-                  <span className="font-mono-tag text-[10px] font-medium uppercase tracking-[0.1em]">{social.label}</span>
+                  <Icon className="h-4 w-4 text-ink-faint transition-colors group-hover:text-accent" />
+                  <span>{social.label}</span>
                 </span>
-                <span aria-hidden className={cn("font-mono-tag text-xs transition-transform group-hover:translate-x-1", dark ? "text-signal" : "text-accent")}>
-                  ↗
-                </span>
+                <ArrowUpRight className="h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
               </a>
             </li>
           );
@@ -60,29 +57,28 @@ export function SocialLinks({
 
   if (size === "md") {
     return (
-      <ul className={cn("grid gap-2 sm:grid-cols-2", className)}>
+      <ul className={cn("grid gap-3 sm:grid-cols-2", className)}>
         {links.map((social) => {
           const Icon = SOCIAL_ICON_MAP[social.icon];
-          const external = social.icon !== "mail";
           return (
             <li key={social.label}>
               <a
                 href={social.href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                aria-label={`${social.label}${external ? " (opens in a new tab)" : ""}`}
-                data-cursor="drag"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${social.label} (opens in a new tab)`}
                 className={cn(
-                  "group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 font-mono-tag text-[10px] font-medium uppercase tracking-[0.1em] transition-all hover:-translate-y-0.5",
+                  "group flex items-center justify-between rounded-xl border px-4 py-3.5 text-sm font-medium transition-colors",
                   dark
-                    ? "border-bone/15 bg-bone/5 text-bone hover:border-signal hover:bg-signal hover:text-foreground"
-                    : "border-foreground/15 bg-surface text-foreground hover:border-accent hover:bg-accent-tint"
+                    ? "border-white/15 bg-white/5 text-white hover:border-white/35"
+                    : "border-border bg-background text-foreground hover:border-accent hover:bg-accent-tint/50"
                 )}
               >
                 <span className="inline-flex items-center gap-3">
-                  <Icon className="h-4 w-4" /> {social.label}
+                  <Icon className="h-4 w-4 text-ink-soft transition-colors group-hover:text-accent" />
+                  {social.label}
                 </span>
-                <span aria-hidden className="transition-transform group-hover:translate-x-0.5">↗</span>
+                <ArrowUpRight className="h-4 w-4 text-ink-faint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
               </a>
             </li>
           );
@@ -95,20 +91,18 @@ export function SocialLinks({
     <ul className={cn("flex flex-wrap items-center gap-2", className)}>
       {links.map((social) => {
         const Icon = SOCIAL_ICON_MAP[social.icon];
-        const external = social.icon !== "mail";
         return (
           <li key={social.label}>
             <a
               href={social.href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noreferrer" : undefined}
-              aria-label={`${social.label}${external ? " (opens in a new tab)" : ""}`}
-              data-cursor="drag"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${social.label} (opens in a new tab)`}
               className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all hover:-translate-y-0.5",
+                "inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors",
                 dark
-                  ? "border-bone/20 bg-bone/5 text-bone hover:border-signal hover:bg-signal hover:text-foreground"
-                  : "border-foreground/15 bg-surface text-foreground hover:border-accent hover:bg-accent hover:text-bone"
+                  ? "border-white/20 bg-white/5 text-white hover:bg-white hover:text-foreground"
+                  : "border-border bg-surface text-foreground hover:border-accent hover:text-accent"
               )}
             >
               <Icon className="h-4 w-4" />
