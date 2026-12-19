@@ -42,7 +42,7 @@ export const profile = {
 
 export const socials: Array<{ label: string; href: string; icon: SocialIcon }> = [
   { label: "GitHub", href: "https://github.com/threatthriver", icon: "github" },
-  { label: "Twitter", href: "https://twitter.com/AniketKuma17903", icon: "twitter" },
+  { label: "Twitter", href: "https://x.com/aniketkumarhq", icon: "twitter" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/aniket-kumar-59764025b/",
