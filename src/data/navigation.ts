@@ -1,5 +1,5 @@
 export interface NavigationItem {
-  to: "/" | "/projects" | "/articles" | "/contact";
+  to: "/" | "/projects" | "/articles" | "/learn" | "/contact";
   label: string;
   index: string;
   exact: boolean;
@@ -29,9 +29,16 @@ export const navigation: readonly NavigationItem[] = [
     prominent: false,
   },
   {
+    to: "/learn",
+    label: "Learn",
+    index: "04",
+    exact: false,
+    prominent: false,
+  },
+  {
     to: "/contact",
     label: "Contact",
-    index: "04",
+    index: "05",
     exact: false,
     prominent: true,
   },

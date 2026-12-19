@@ -34,7 +34,6 @@ export const profile = {
   tagline:
     "Engineer, founder, and product builder — I design AI systems and modern web products that actually ship.",
   location: "Ranchi, India",
-  email: "aniket@senderwire.com",
   org: "SenderWire",
   funFact: "Founded an AI startup at 18",
   askMeAbout: ["Generative AI", "Building Startups", "Python", "Next.js"],
@@ -51,7 +50,6 @@ export const socials: Array<{ label: string; href: string; icon: SocialIcon }> =
   },
   { label: "Instagram", href: "https://instagram.com/threatthriver", icon: "instagram" },
   { label: "Medium", href: "https://medium.com/@threatthriver", icon: "medium" },
-  { label: "Email", href: `mailto:${profile.email}`, icon: "mail" },
 ];
 
 export const currently: Array<{

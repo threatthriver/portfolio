@@ -12,11 +12,11 @@ export function Marquee({ items, speed = 40, className }: MarqueeProps) {
 
   if (reduceMotion) {
     return (
-      <div className={cn("overflow-hidden rounded-[2rem] bg-foreground px-5 py-5 text-bone", className)}>
+      <div className={cn("overflow-hidden rounded-xl bg-surface border border-foreground/15 px-5 py-4 text-bone", className)}>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           {items.map((item) => (
             <span key={item} className="inline-flex items-center gap-3 font-mono-tag text-[10px] uppercase tracking-[0.14em]">
-              <span aria-hidden className="text-signal">✦</span> {item}
+              <span aria-hidden className="text-accent">✦</span> {item}
             </span>
           ))}
         </div>
@@ -25,7 +25,7 @@ export function Marquee({ items, speed = 40, className }: MarqueeProps) {
   }
 
   return (
-    <div className={cn("relative overflow-hidden rounded-[2rem] bg-foreground py-5 text-bone", className)}>
+    <div className={cn("relative overflow-hidden rounded-xl bg-surface border border-foreground/15 py-4 text-bone", className)}>
       <p className="sr-only">{items.join(" · ")}</p>
       <motion.div
         aria-hidden="true"
@@ -41,7 +41,7 @@ export function Marquee({ items, speed = 40, className }: MarqueeProps) {
                 className="inline-flex items-center gap-7 whitespace-nowrap pl-7 font-mono-tag text-[11px] font-medium uppercase tracking-[0.16em]"
               >
                 {item}
-                <span className="text-signal">✦</span>
+                <span className="text-accent">✦</span>
               </span>
             ))}
           </div>

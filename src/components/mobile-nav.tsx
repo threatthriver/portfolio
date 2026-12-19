@@ -94,7 +94,7 @@ export function MobileNav() {
           initial={reduceMotion ? false : { opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[90] overflow-y-auto bg-foreground text-bone md:hidden"
+          className="fixed inset-0 z-[90] overflow-y-auto bg-surface border border-foreground/15 text-bone md:hidden"
         >
           <div className="flex min-h-full flex-col px-5 pb-8 pt-4 sm:px-7">
             <div className="flex items-center justify-between border-b border-bone/15 pb-4">

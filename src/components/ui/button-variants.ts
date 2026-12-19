@@ -6,13 +6,13 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-accent bg-accent text-bone shadow-[0_8px_24px_hsl(var(--accent)/0.2)] hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:shadow-[0_12px_28px_hsl(var(--ink-deep)/0.18)]",
+          "border-accent bg-accent text-primary-foreground shadow-[0_8px_24px_hsl(var(--accent)/0.3)] hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:text-background hover:shadow-[0_12px_28px_hsl(var(--accent)/0.22)]",
         secondary:
-          "border-signal bg-signal text-signal-foreground hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:text-bone",
+          "border-signal bg-signal text-signal-foreground hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-primary-foreground",
         outline:
-          "border-foreground/25 bg-surface/65 text-foreground hover:-translate-y-0.5 hover:border-accent hover:bg-accent-tint",
+          "border-foreground/25 bg-surface/65 text-foreground hover:-translate-y-0.5 hover:border-accent hover:bg-accent-tint hover:text-foreground",
         ghost:
-          "border-transparent bg-transparent text-foreground hover:border-foreground/10 hover:bg-paper",
+          "border-transparent bg-transparent text-foreground hover:border-foreground/15 hover:bg-paper",
       },
       size: {
         sm: "h-9 px-4",

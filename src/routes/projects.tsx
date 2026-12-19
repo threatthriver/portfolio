@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Layers3, RotateCcw, Search, SearchX } from "lucide-react";
-import { ProjectCard } from "@/components/sections/project-card";
+import { ArrowUpRight, Layers3, LockKeyhole, RotateCcw, Search, SearchX } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { projects, type Project, type ProjectLanguage } from "@/data/projects";
 import { cn } from "@/lib/utils";
@@ -23,7 +22,7 @@ const VISIBILITY = ["All", "Public", "Private"] as const;
 const years = projects.map((project) => project.year);
 const YEAR_RANGE = `${Math.min(...years)}—${Math.max(...years)}`;
 
-export function ProjectsPage() {
+function ProjectsPage() {
   const { data, isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: fetchProjects,
@@ -65,7 +64,7 @@ export function ProjectsPage() {
         size="page"
         title={
           <>
-            Work in the <span className="font-serif-accent font-normal italic text-accent">open.</span>
+            All <span className="text-accent">work</span>
           </>
         }
         description="A searchable record of products, experiments, and repositories — from quick studies to systems built for the long haul."
@@ -77,7 +76,7 @@ export function ProjectsPage() {
         <ArchiveStat label="Timeline" value={YEAR_RANGE} />
       </dl>
 
-      <div className="mt-6 rounded-[2rem] bg-foreground p-5 text-bone sm:p-7 lg:p-8">
+      <div className="mt-6 rounded-[2rem] bg-surface border border-foreground/15 p-5 text-bone sm:p-7 lg:p-8">
         <div className="grid gap-7 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <label
@@ -186,7 +185,7 @@ export function ProjectsPage() {
               <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
                 Try a different keyword, language, or visibility setting.
               </p>
-              <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-foreground px-5 py-3 font-mono-tag text-[10px] uppercase tracking-[0.12em] text-bone transition-colors hover:bg-accent">
+              <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-surface border border-foreground/15 px-5 py-3 font-mono-tag text-[10px] uppercase tracking-[0.12em] text-bone transition-colors hover:bg-accent">
                 Reset the archive
               </button>
             </div>
@@ -196,16 +195,38 @@ export function ProjectsPage() {
             <h2 id="project-results-title" className="sr-only">
               Project results
             </h2>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="border-t border-foreground/20">
               {filtered.map((project, index) => (
-                <ProjectCard
-                  key={project.name}
-                  project={project}
-                  index={index + 1}
-                  delay={Math.min(index * 0.025, 0.18)}
-                />
+                <li key={project.name}>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.name} on GitHub (opens in a new tab)`}
+                    className="group grid grid-cols-12 items-baseline gap-4 border-b border-foreground/20 py-5 transition-[padding,background-color] duration-500 hover:bg-foreground/[0.04] hover:pl-4 sm:py-6"
+                  >
+                    <span className="col-span-2 font-mono-tag text-[10px] uppercase tracking-[0.14em] text-ink-faint sm:col-span-1">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="col-span-10 min-w-0 sm:col-span-6">
+                      <span className="block break-words font-display text-[clamp(1.8rem,4.6vw,4rem)] leading-[0.9] transition-colors group-hover:text-accent">
+                        {project.name}
+                      </span>
+                      <span className="mt-2 block max-w-lg text-sm leading-relaxed text-ink-soft">
+                        {project.description}
+                      </span>
+                    </span>
+                    <span className="col-span-6 col-start-3 inline-flex items-center gap-2 font-mono-tag text-[10px] uppercase tracking-[0.14em] text-ink-soft sm:col-span-3 sm:col-start-auto">
+                      {project.private && <LockKeyhole className="h-3 w-3" />}
+                      {project.language} ▪ {project.year}
+                    </span>
+                    <span className="col-span-4 flex justify-end sm:col-span-2">
+                      <ArrowUpRight className="h-6 w-6 text-ink-faint transition-all duration-300 group-hover:rotate-45 group-hover:text-accent" />
+                    </span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
       </div>

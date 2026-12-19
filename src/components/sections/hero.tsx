@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Github, MapPin } from "lucide-react";
+import { ArrowUpRight, Github, MapPin } from "lucide-react";
 import { Magnetic } from "@/components/effects/magnetic";
 import { SocialLinks } from "@/components/sections/social-links";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -10,53 +10,60 @@ export function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pb-28 lg:pt-24">
+    <section className="editorial-section pt-8 sm:pt-12">
+      {/* Studio / status strip */}
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex flex-col gap-4 border-b border-foreground/20 pb-5 sm:flex-row sm:items-center sm:justify-between"
+        className="flex flex-col gap-4 border-b border-foreground/15 pb-5 sm:flex-row sm:items-center sm:justify-between"
       >
-        <p className="eyebrow">{profile.name} · Independent signal</p>
+        <p className="section-index">
+          <span>00</span>
+          <span>{profile.name} · {profile.indexLabel}</span>
+        </p>
         <StatusBadge />
       </motion.div>
 
+      {/* Masthead — oversized studio name, JETT style */}
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="relative py-10 sm:py-14"
+        transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        className="py-8 sm:py-12"
       >
-        <span
-          aria-hidden
-          className="absolute right-[4%] top-[9%] hidden h-24 w-24 rounded-full bg-signal lg:block"
-        />
-        <h1 className="text-balance relative font-display text-[clamp(4rem,12.5vw,10.5rem)] font-semibold leading-[0.79] tracking-[-0.085em]">
-          Building useful
-          <span className="relative block text-accent">
-            <span className="font-serif-accent font-normal italic tracking-[-0.045em]">
-              intelligence
-            </span>
-          </span>
-          <span className="block">for real life.</span>
+        <h1 className="font-display text-[clamp(4rem,19vw,17rem)] leading-[0.8] tracking-[-0.01em]">
+          Aniket
+          <span className="block text-accent">Kumar</span>
         </h1>
+        <p className="mt-6 max-w-2xl font-grotesk text-xl font-medium leading-[1.15] text-ink-soft sm:text-2xl">
+          Engineer, founder and model-builder shipping{" "}
+          <span className="font-serif-accent italic text-foreground">
+            real intelligence
+          </span>{" "}
+          for the real world.
+        </p>
       </motion.div>
 
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+      {/* Asymmetric lead + spec table */}
+      <div className="editorial-grid border-t border-foreground/15 pt-10">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-[2rem] border border-foreground/15 bg-surface/75 p-6 shadow-[0_18px_60px_hsl(var(--ink-deep)/0.06)] sm:p-8 lg:col-span-7"
+          className="col-span-12 lg:col-span-7"
         >
-          <p className="max-w-2xl font-display text-2xl font-medium leading-tight tracking-[-0.04em] sm:text-3xl">
+          <p className="section-index mb-6 [&>span:first-child]:text-accent">
+            <span>[ Intro ]</span>
+          </p>
+          <p className="max-w-2xl font-grotesk text-2xl font-medium leading-tight tracking-[-0.035em] sm:text-[1.9rem]">
             {profile.tagline}
           </p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft">
             {profile.bio}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Magnetic>
               <Link
                 to="/projects"
@@ -87,61 +94,45 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.aside
+        <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[2rem] bg-foreground p-6 text-bone sm:p-8 lg:col-span-5"
+          className="col-span-12 lg:col-span-5 lg:border-l lg:border-foreground/15 lg:pl-8"
         >
-          <span
-            aria-hidden
-            className="absolute -right-16 -top-16 h-48 w-48 rounded-full border-[32px] border-accent"
-          />
-          <div className="relative flex h-full min-h-72 flex-col">
-            <div className="flex items-start justify-between gap-5">
-              <p className="font-mono-tag text-[10px] uppercase tracking-[0.16em] text-bone/65">
-                Current signal
-              </p>
-              <ArrowDownRight className="h-5 w-5 text-signal" />
-            </div>
-            <div className="my-auto py-10">
-              <p className="font-serif-accent text-5xl italic leading-none text-signal sm:text-6xl">
-                {profile.org}
-              </p>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-bone/65">
-                {profile.shortBio}
-              </p>
-            </div>
-            <div className="flex flex-col gap-5 border-t border-bone/15 pt-5 sm:flex-row sm:items-end sm:justify-between">
-              <span className="inline-flex items-center gap-2 font-mono-tag text-[10px] uppercase tracking-[0.12em] text-bone/60">
-                <MapPin className="h-3.5 w-3.5 text-signal" /> {profile.location}
-              </span>
-              <div className="[&_a]:border-bone/20 [&_a]:text-bone [&_a:hover]:border-signal [&_a:hover]:text-signal">
-                <SocialLinks tone="dark" size="sm" links={socials} />
-              </div>
-            </div>
-          </div>
-        </motion.aside>
-      </div>
+          <p className="section-index">
+            <span>CS</span>
+            <span>Current signal</span>
+          </p>
+          <p className="mt-5 font-serif-accent text-4xl italic leading-none text-foreground sm:text-5xl">
+            {profile.org}
+          </p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">
+            {profile.shortBio}
+          </p>
 
-      <motion.dl
-        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.44 }}
-        className="mt-6 grid grid-cols-2 overflow-hidden rounded-2xl border border-foreground/15 bg-paper/75 sm:grid-cols-4"
-      >
-        <Meta label="Based in" value={profile.location} />
-        <Meta label="Building at" value={profile.org} />
-        <Meta label="Public repos" value={`${stats.publicRepos}`} />
-        <Meta label="Years building" value={`${stats.yearsBuilding}+`} />
-      </motion.dl>
+          <dl className="mt-7 border-t border-foreground/12">
+            <SpecRow label="Based in" value={profile.location} />
+            <SpecRow label="Building at" value={profile.org} />
+            <SpecRow label="Public repos" value={`${stats.publicRepos}`} />
+            <SpecRow label="Years building" value={`${stats.yearsBuilding}+`} />
+          </dl>
+
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2 font-mono-tag text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+              <MapPin className="h-3.5 w-3.5 text-accent" /> {profile.location}
+            </span>
+            <SocialLinks size="sm" links={socials} />
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
 
 function StatusBadge() {
   return (
-    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-foreground/15 bg-surface px-3 py-2 font-mono-tag text-[10px] font-medium uppercase tracking-[0.12em]">
+    <span className="inline-flex w-fit items-center gap-2 rounded-md border border-foreground/15 px-3 py-2 font-mono-tag text-[10px] font-medium uppercase tracking-[0.12em]">
       <span className="relative inline-flex h-2 w-2">
         <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-50" />
         <span className="relative h-2 w-2 rounded-full bg-accent" />
@@ -151,13 +142,13 @@ function StatusBadge() {
   );
 }
 
-function Meta({ label, value }: { label: string; value: string }) {
+function SpecRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-foreground/10 p-4 even:border-l sm:border-l sm:p-5 sm:first:border-l-0">
+    <div className="flex items-baseline justify-between gap-4 border-b border-foreground/12 py-3">
       <dt className="font-mono-tag text-[9px] uppercase tracking-[0.14em] text-ink-faint">
         {label}
       </dt>
-      <dd className="mt-1.5 font-display text-base font-semibold tracking-[-0.035em] sm:text-lg">
+      <dd className="font-display text-base font-semibold tracking-[-0.035em]">
         {value}
       </dd>
     </div>

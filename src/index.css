@@ -4,31 +4,32 @@
 
 @layer base {
   :root {
-    /* Signal studio — mineral paper, midnight ink, electric blue, acid signal */
-    --bone: 48 45% 97%;
-    --paper: 46 33% 93%;
-    --background: 48 38% 96%;
-    --surface: 48 55% 99%;
-    --sand: 44 25% 87%;
-    --taupe: 42 12% 64%;
-    --clay: 224 12% 43%;
-    --foreground: 228 45% 13%;
-    --ink-soft: 225 22% 34%;
-    --ink-faint: 224 18% 39%;
-    --ink-deep: 231 54% 8%;
-    --accent: 229 91% 58%;
-    --accent-soft: 228 86% 68%;
-    --accent-tint: 229 100% 92%;
-    --signal: 75 94% 66%;
-    --signal-ink: 228 45% 13%;
-    --primary: 229 91% 58%;
-    --primary-foreground: 48 45% 97%;
-    --secondary: 75 94% 66%;
-    --secondary-foreground: 228 45% 13%;
-    --muted: 46 33% 93%;
-    --muted-foreground: 225 22% 34%;
-    --border: 228 27% 22%;
-    --ring: 229 91% 58%;
+    /* JETT editorial — near-black canvas, bone text, one red accent. Imagery is the colour. */
+    --bone: 40 12% 92%;
+    --paper: 0 0% 9%;
+    --background: 0 0% 4%;
+    --surface: 0 0% 7%;
+    --sand: 0 0% 12%;
+    --taupe: 0 0% 55%;
+    --clay: 0 0% 68%;
+    --foreground: 40 10% 93%;
+    --ink-soft: 0 0% 68%;
+    --ink-faint: 0 0% 48%;
+    --ink-deep: 0 0% 0%;
+    --accent: 4 82% 54%;
+    --accent-soft: 4 80% 62%;
+    --accent-tint: 4 60% 16%;
+    /* signal = a light bone block, text on it is dark */
+    --signal: 40 12% 92%;
+    --signal-ink: 0 0% 4%;
+    --primary: 4 82% 54%;
+    --primary-foreground: 40 12% 94%;
+    --secondary: 40 12% 92%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 68%;
+    --border: 0 0% 16%;
+    --ring: 4 82% 54%;
     --radius: 1.25rem;
   }
 
@@ -42,19 +43,21 @@
   }
 
   body {
-    @apply min-h-screen bg-background text-foreground antialiased;
+    @apply min-h-screen overflow-x-hidden bg-background text-foreground antialiased;
     min-width: 320px;
     margin: 0;
     font-family:
       "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
       "Segoe UI", sans-serif;
     font-feature-settings: "ss01", "ss03", "cv11";
+    background-color: hsl(var(--background));
     background-image:
-      radial-gradient(circle at 8% -5%, hsl(var(--accent-tint) / 0.95), transparent 30rem),
-      radial-gradient(circle at 94% 18%, hsl(var(--signal) / 0.2), transparent 24rem),
-      linear-gradient(hsl(var(--foreground) / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
-    background-size: auto, auto, 48px 48px, 48px 48px;
+      radial-gradient(circle at 12% -8%, hsl(var(--accent) / 0.1), transparent 34rem),
+      radial-gradient(circle at 92% 108%, hsl(var(--accent) / 0.06), transparent 30rem),
+      linear-gradient(hsl(var(--foreground) / 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.022) 1px, transparent 1px);
+    background-size: auto, auto, 64px 64px, 64px 64px;
+    background-attachment: fixed;
   }
 
   #root {
@@ -101,7 +104,7 @@
 
 @layer utilities {
   .site-container {
-    width: min(100%, 80rem);
+    width: min(100%, 78rem);
     margin-inline: auto;
     padding-inline: clamp(1rem, 3vw, 2rem);
   }
@@ -110,10 +113,59 @@
     padding-block: clamp(4.5rem, 10vw, 8.5rem);
   }
 
+  /* Editorial system — a single rhythm + 12-col grid for every page section */
+  .editorial-section {
+    position: relative;
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    border-top: 1px solid hsl(var(--foreground) / 0.12);
+  }
+
+  .editorial-section:first-child {
+    border-top: 0;
+  }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+    row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  /* Section index marker — small numeric label used in editorial headers */
+  .section-index {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: hsl(var(--ink-faint));
+  }
+
+  .section-index > span:first-child {
+    color: hsl(var(--accent));
+  }
+
+  /* Hairline rule used to separate editorial blocks */
+  .hairline {
+    border: 0;
+    border-top: 1px solid hsl(var(--foreground) / 0.12);
+  }
+
   .font-display {
+    font-family: "Anton", "Space Grotesk", "Manrope", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.005em;
+    line-height: 0.92;
+  }
+
+  /* Secondary grotesk for medium-weight body-display copy that shouldn't be all-caps */
+  .font-grotesk {
     font-family: "Space Grotesk", "Manrope", ui-sans-serif, system-ui, sans-serif;
-    font-feature-settings: "ss02", "ss04";
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
   }
 
   .font-serif-accent {

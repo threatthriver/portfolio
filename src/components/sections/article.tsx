@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BookOpenText, CircleCheck, PenLine } from "lucide-react";
+import { ArrowRight, BookOpenText } from "lucide-react";
 import { SectionReveal } from "@/components/effects/section-reveal";
-import {
-  articlePreviews,
-  SLM_RL_ARTICLE_PATH,
-  type ArticlePreview,
-} from "@/data/articles";
-import { cn } from "@/lib/utils";
+import { articlePreviews, SLM_RL_ARTICLE_PATH } from "@/data/articles";
+
+const COVERS: Record<string, string> = {
+  A01: "/articles/oxpid-1-1b/figure-4-post-sft-evaluation.png",
+  A02: "/articles/oxpid-1-1b/figure-3-pretraining-loss-trajectory.png",
+};
 
 export function Article() {
   const reduceMotion = useReducedMotion();
@@ -21,62 +21,69 @@ export function Article() {
         size="page"
         title={
           <>
-            Ideas worth <span className="font-serif-accent font-normal italic text-accent">writing down.</span>
+            The <span className="text-accent">journal</span>
           </>
         }
         description="Published research and working notes on AI systems, building products, and the lessons that only appear after shipping."
       />
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-12 sm:mt-14">
+      <ul className="mt-14 border-t border-foreground/20 sm:mt-20">
         {articlePreviews.map((article, index) => {
-          const featured = index === 0;
-          const published = article.stage === "Published";
+          const cover = COVERS[article.index];
+          const body = (
+            <span className="group grid grid-cols-12 items-start gap-5 border-b border-foreground/20 py-8 sm:py-10">
+              <span className="col-span-12 font-mono-tag text-[10px] uppercase tracking-[0.14em] text-ink-faint sm:col-span-2">
+                {article.publishedAt ?? article.stage}
+              </span>
+              <span className="col-span-12 sm:col-span-7">
+                <span className="block font-display text-[clamp(1.9rem,4.2vw,3.6rem)] leading-[0.92] transition-colors group-hover:text-accent">
+                  {article.title}
+                </span>
+                <span className="mt-4 block max-w-xl text-sm leading-relaxed text-ink-soft sm:text-base">
+                  {article.excerpt}
+                </span>
+                <span className="mt-5 block font-mono-tag text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                  {article.topics.join(" ▪ ")} ▪ {article.readTime ?? "In the edit queue"}
+                </span>
+              </span>
+              <span className="col-span-12 sm:col-span-3">
+                {cover ? (
+                  <span className="block aspect-[4/3] overflow-hidden bg-white">
+                    <img
+                      src={cover}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    />
+                  </span>
+                ) : (
+                  <span className="grid aspect-[4/3] place-items-center border border-dashed border-foreground/20 font-mono-tag text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                    {article.stage}
+                  </span>
+                )}
+              </span>
+            </span>
+          );
 
           return (
-            <motion.article
+            <motion.li
               key={article.index}
               initial={reduceMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.6,
-                delay: reduceMotion ? 0 : index * 0.06,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className={cn(
-                "lift-card group relative min-h-[24rem] overflow-hidden rounded-[2rem] border",
-                featured
-                  ? "border-foreground bg-foreground text-bone md:col-span-2 lg:col-span-6"
-                  : "border-foreground/15 bg-surface/80 text-foreground backdrop-blur-sm lg:col-span-3"
-              )}
+              transition={{ duration: 0.6, delay: reduceMotion ? 0 : index * 0.05, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute -bottom-7 -right-2 font-display text-[8.5rem] font-semibold leading-none tracking-[-0.1em] transition-transform duration-500 group-hover:-translate-y-2",
-                  featured ? "text-bone/[0.055]" : "text-foreground/[0.045]"
-                )}
-              >
-                {article.index}
-              </span>
-
               {article.to ? (
-                <Link
-                  to={article.to}
-                  aria-label={`Read article: ${article.title}`}
-                  className="relative flex min-h-[24rem] w-full flex-col rounded-[2rem] p-6 sm:p-8"
-                >
-                  <ArticleCardContent article={article} featured={featured} published={published} />
+                <Link to={article.to} aria-label={`Read article: ${article.title}`}>
+                  {body}
                 </Link>
               ) : (
-                <div className="relative flex min-h-[24rem] w-full flex-col p-6 sm:p-8">
-                  <ArticleCardContent article={article} featured={featured} published={published} />
-                </div>
+                body
               )}
-            </motion.article>
+            </motion.li>
           );
         })}
-      </div>
+      </ul>
 
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -86,7 +93,7 @@ export function Article() {
         className="mt-6 flex flex-col gap-6 rounded-[2rem] bg-signal p-6 text-signal-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8"
       >
         <div className="flex max-w-2xl items-start gap-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-foreground text-signal">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface border border-foreground/15 text-signal">
             <BookOpenText className="h-4 w-4" />
           </span>
           <div>
@@ -101,7 +108,7 @@ export function Article() {
 
         <Link
           to={SLM_RL_ARTICLE_PATH}
-          className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-6 font-mono-tag text-[10px] font-medium uppercase tracking-[0.12em] text-bone transition-transform hover:-translate-y-0.5"
+          className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-surface border border-foreground/15 px-6 font-mono-tag text-[10px] font-medium uppercase tracking-[0.12em] text-bone transition-transform hover:-translate-y-0.5"
         >
           Read the article
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -111,92 +118,3 @@ export function Article() {
   );
 }
 
-function ArticleCardContent({
-  article,
-  featured,
-  published,
-}: {
-  article: ArticlePreview;
-  featured: boolean;
-  published: boolean;
-}) {
-  return (
-    <>
-      <div className="flex items-center justify-between gap-4">
-        <span
-          className={cn(
-            "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono-tag text-[9px] font-medium uppercase tracking-[0.13em]",
-            published && featured
-              ? "border-signal bg-signal text-signal-foreground"
-              : featured
-                ? "border-bone/20 bg-bone/10 text-bone/75"
-                : "border-foreground/10 bg-paper text-ink-soft"
-          )}
-        >
-          {published ? <CircleCheck className="h-3 w-3" /> : <PenLine className="h-3 w-3" />}
-          {article.stage}
-        </span>
-        <span
-          className={cn(
-            "font-mono-tag text-[10px] tracking-[0.12em]",
-            featured ? "text-signal" : "text-ink-faint"
-          )}
-        >
-          {article.index}
-        </span>
-      </div>
-
-      <div className="mt-auto pt-14">
-        <h2
-          className={cn(
-            "font-display font-semibold leading-[1.02] tracking-[-0.055em] transition-colors",
-            featured ? "max-w-xl text-3xl group-hover:text-signal sm:text-5xl" : "text-2xl sm:text-3xl"
-          )}
-        >
-          {article.title}
-        </h2>
-        <p
-          className={cn(
-            "mt-5 text-sm leading-relaxed",
-            featured ? "max-w-xl text-bone/65 sm:text-base" : "text-ink-soft"
-          )}
-        >
-          {article.excerpt}
-        </p>
-
-        <ul className="mt-7 flex flex-wrap gap-2" aria-label="Article topics">
-          {article.topics.map((topic) => (
-            <li
-              key={topic}
-              className={cn(
-                "rounded-full border px-3 py-1 font-mono-tag text-[8px] uppercase tracking-[0.12em]",
-                featured ? "border-bone/15 text-bone/55" : "border-foreground/10 text-ink-faint"
-              )}
-            >
-              {topic}
-            </li>
-          ))}
-        </ul>
-
-        <div
-          className={cn(
-            "mt-7 flex items-center justify-between gap-4 border-t pt-5 font-mono-tag text-[9px] font-medium uppercase tracking-[0.12em]",
-            featured ? "border-bone/15 text-bone/70" : "border-foreground/10 text-ink-soft"
-          )}
-        >
-          {published ? (
-            <>
-              <span>{article.readTime}</span>
-              <span className="inline-flex items-center gap-2">
-                Read full article
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </span>
-            </>
-          ) : (
-            <span>In the edit queue</span>
-          )}
-        </div>
-      </div>
-    </>
-  );
-}

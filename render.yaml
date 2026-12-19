@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://render.com/schemas/blueprint.json
+databases:
+  - name: portfolio-postgres
+    plan: 0.5c-1g
+    region: oregon
+    diskSizeGB: 10
+    storageAutoscalingEnabled: false
+    connectionPool: pgbouncer
+    ipAllowList: []

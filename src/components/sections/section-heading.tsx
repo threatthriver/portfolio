@@ -14,6 +14,7 @@ interface SectionHeadingProps {
   className?: string;
 }
 
+/* JETT-style masthead: bracketed label row, giant condensed title, short lead. */
 export function SectionHeading({
   index,
   label,
@@ -25,49 +26,36 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   const Heading = as;
+  const page = size === "page";
 
   return (
-    <div
-      className={cn(
-        "relative border-t border-foreground/20 pt-5",
-        align === "center" && "text-center",
-        className
-      )}
-    >
-      <div
+    <div className={cn("relative", align === "center" && "text-center", className)}>
+      <div className="flex items-center justify-between border-b border-foreground/20 pb-4 font-mono-tag text-[11px] uppercase tracking-[0.16em] text-ink-faint">
+        <span>[ {label} ]</span>
+        <span>{index}</span>
+      </div>
+
+      <Heading
         className={cn(
-          "grid gap-5 md:grid-cols-12 md:gap-7",
-          align === "center" && "block"
+          "mt-8 font-display [&_.font-serif-accent]:normal-case",
+          page
+            ? "text-[clamp(4rem,15vw,14rem)] leading-[0.8]"
+            : "text-[clamp(3rem,9vw,8rem)] leading-[0.82]"
         )}
       >
-        <div className={cn("md:col-span-3", align === "center" && "mb-5")}>
-          <span className="eyebrow">
-            {index} · {label}
-          </span>
-        </div>
-        <div className={cn("md:col-span-9", align === "center" && "mx-auto")}>
-          <Heading
-            className={cn(
-              "text-balance font-display font-semibold leading-[0.96] tracking-[-0.065em]",
-              size === "page"
-                ? "text-[clamp(3.4rem,9vw,7.5rem)]"
-                : "text-[clamp(2.5rem,6vw,5.25rem)]"
-            )}
-          >
-            {title}
-          </Heading>
-          {description && (
-            <p
-              className={cn(
-                "mt-5 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg",
-                align === "center" && "mx-auto"
-              )}
-            >
-              {description}
-            </p>
+        {title}
+      </Heading>
+
+      {description && (
+        <p
+          className={cn(
+            "mt-8 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg",
+            align === "center" ? "mx-auto" : "md:ml-auto md:text-right"
           )}
-        </div>
-      </div>
+        >
+          {description}
+        </p>
+      )}
     </div>
   );
 }
