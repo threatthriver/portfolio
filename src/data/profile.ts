@@ -45,7 +45,7 @@ export const socials: Array<{ label: string; href: string; icon: SocialIcon }> =
   { label: "Twitter", href: "https://x.com/aniketkumarhq", icon: "twitter" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/aniket-kumar-59764025b/",
+    href: "https://www.linkedin.com/in/anikethq/",
     icon: "linkedin",
   },
   { label: "Instagram", href: "https://instagram.com/threatthriver", icon: "instagram" },
